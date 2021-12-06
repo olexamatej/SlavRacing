@@ -46,8 +46,8 @@ public class CarControl : MonoBehaviour
 
     private void HandleMotor()
     {
-        Wheel_LF_colider.motorTorque = -verticalInput * motorForce;
-        Wheel_RF_colider.motorTorque = -verticalInput * motorForce;
+        Wheel_LF_colider.motorTorque = verticalInput * motorForce;
+        Wheel_RF_colider.motorTorque = verticalInput * motorForce;
         currentbreakForce = isBreaking ? breakForce : 0f;
         ApplyBreaking();
     }
