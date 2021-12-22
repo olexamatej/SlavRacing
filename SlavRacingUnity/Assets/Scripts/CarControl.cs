@@ -66,8 +66,8 @@ public class CarControl : MonoBehaviour
         Wheel_LF_colider.steerAngle = currentSteerAngle;
         Wheel_RF_colider.steerAngle = currentSteerAngle;
     }
-
-    /*private void UpdateWheels()
+/*
+    private void UpdateWheels()
     {
         UpdateSingleWheel(Wheel_LF_colider, Wheel_LF);
         UpdateSingleWheel(Wheel_RF_colider, Wheel_RF);
@@ -78,8 +78,8 @@ public class CarControl : MonoBehaviour
     private void UpdateSingleWheel(WheelCollider wheelCollider, Transform wheelTransform)
     {
         Vector3 pos;
-        Quaternion rot
-; wheelCollider.GetWorldPose(out pos, out rot);
+        Quaternion rot; 
+        wheelCollider.GetWorldPose(out pos, out rot);
         wheelTransform.rotation = rot;
         wheelTransform.position = pos;
     }*/
