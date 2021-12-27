@@ -8,12 +8,12 @@ public class PauseMenu : MonoBehaviour
 {
     public GameObject pauseMenu;
     public static bool isPaused;
-    
+
     void Start()
     {
-        pauseMenu.SetActive(false);    
+        pauseMenu.SetActive(false);
     }
-    
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -22,12 +22,12 @@ public class PauseMenu : MonoBehaviour
             if (isPaused)
             {
                 ResumeGame();
-                
+
             }
             else
             {
                 PauseGame();
-                
+
             }
         }
     }
@@ -56,6 +56,9 @@ public class PauseMenu : MonoBehaviour
         Application.Quit();
         Debug.Log("fajront");
     }
-    
-    
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
 }
