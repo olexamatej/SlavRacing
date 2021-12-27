@@ -19,7 +19,8 @@ public class CustomizationMenu : MonoBehaviour
 
 
     string auto = "felicia";
-    string path = Application.dataPath + "/Gamefolders/customization/" + auto + "/";
+    //ZAKOMENTOVANE LEBO ERRORY :)
+    string path/* = Application.dataPath + "/Gamefolders/customization/" + auto + "/"*/;
     List<vyfuk> vyfuky = new List<vyfuk>();
     int selectedMenu = 0;
 

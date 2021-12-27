@@ -8,10 +8,12 @@ public class PauseMenu : MonoBehaviour
 {
     public GameObject pauseMenu;
     public static bool isPaused;
-
+    
+    
     void Start()
     {
         pauseMenu.SetActive(false);
+       // SettingsMenu.SetActive(false);
     }
 
     void Update()
