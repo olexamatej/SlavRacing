@@ -3,31 +3,52 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
 using System.Linq;
+using UnityEngine.UI;
 
 
 public class CustomizationMenu : MonoBehaviour
 {
+
+
     public class vyfuk
     {
-
+        private string nazov;
+        private byte[] img;
+        
 
         public vyfuk(string path)
         {
-            //List<string> vyfukfile = File.ReadAllLines(path).ToList();
+            List<string> vyfukfile = File.ReadAllLines(path + "/config.txt").ToList();
+            nazov = vyfukfile[0];
+            img = File.ReadAllBytes(path + "/vyfuk.png");
+        }
+
+        public string getNazov()
+        {
+            return nazov;
+        }
+
+        public byte[] getImg()
+        {
+            return img;
         }
     }
 
 
+    public GameObject upgrades;
     string auto = "felicia";
     //ZAKOMENTOVANE LEBO ERRORY :)
-    string path/* = Application.dataPath + "/Gamefolders/customization/" + auto + "/"*/;
+    string path = Directory.GetCurrentDirectory() + "/Assets/Gamefolders/customization/felicia/";
     List<vyfuk> vyfuky = new List<vyfuk>();
     int selectedMenu = 0;
 
     void Start()
     {
-        if(loadniTuningy())
+        Debug.Log("ide to vobec ?");
+        if (loadniTuningy())
         {
+            Debug.Log("Loadnute vyfuky");
+            Debug.Log(vyfuky.Count);
             nacitajMenu();
         }
     }
@@ -35,11 +56,11 @@ public class CustomizationMenu : MonoBehaviour
     
     bool loadniTuningy()//nacita vsetky tuningy do premenných
     {
-        string[] files = Directory.GetDirectories(path + "vyfuky/");
+        string[] folders = Directory.GetDirectories(path + "vyfuky/");
 
-        foreach(string file in files)
+        foreach(string folder in folders)
         {
-            vyfuky.Add(new vyfuk(file));
+            vyfuky.Add(new vyfuk(folder));
         }
 
         return true;
@@ -66,7 +87,35 @@ public class CustomizationMenu : MonoBehaviour
 
     void nacitajVyfuky()
     {
+        upgrades.name = "Vyfuky";
 
+        const int velkostPosunu = 350;
+        int posun = 75;
+
+        foreach(vyfuk v in vyfuky)
+        {
+            GameObject go = new GameObject(v.getNazov());//vytvor poližku výfuku v UI a nastav jej parametre
+
+            go.AddComponent<CanvasRenderer>();
+
+            RectTransform rc = go.AddComponent<RectTransform>();
+            rc.sizeDelta = new Vector2(300,200);
+
+            RawImage NewImage = go.AddComponent<RawImage>();
+            Texture2D texture = new Texture2D(300, 200);
+            texture.LoadImage(v.getImg());
+            texture.name = "texture";
+            NewImage.texture = texture;
+
+            go.transform.parent = upgrades.transform;
+            go.transform.localPosition = new Vector3(posun, -190, 0);
+            go.transform.localScale = new Vector3(1, 1, 1);
+            go.SetActive(true);
+
+            posun += velkostPosunu;//aby ïalšia položka bola viac vpravo
+
+
+        }
     }
 
     void nacitajSpoilery()
