@@ -1,18 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.Audio;
+
 
 public class SettingsMenu : MonoBehaviour
 {
-    // Start is called before the first frame update
+    public GameObject Settings;
+
     void Start()
     {
-        
+        Settings.SetActive(false);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        // Vypne settings ked stlacime esc
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Settings.SetActive(false);
+        }
     }
 }

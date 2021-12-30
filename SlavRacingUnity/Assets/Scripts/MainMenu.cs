@@ -7,12 +7,12 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     public GameObject CustomizationMenu;
-    public GameObject SettingsMenu;
+   
     
     void Start()
     {
         CustomizationMenu.SetActive(false);
-        SettingsMenu.SetActive(false);
+        
     }
     public void PlayGame()
     {

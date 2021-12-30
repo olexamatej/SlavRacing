@@ -1819,6 +1819,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a3af1a3683ba0948a47f7a4a53dd2ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Settings: {fileID: 792135600}
 --- !u!1 &819397460
 GameObject:
   m_ObjectHideFlags: 0
@@ -3502,7 +3503,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CustomizationMenu: {fileID: 464186575}
-  SettingsMenu: {fileID: 792135600}
 --- !u!1001 &1663453297
 PrefabInstance:
   m_ObjectHideFlags: 0
