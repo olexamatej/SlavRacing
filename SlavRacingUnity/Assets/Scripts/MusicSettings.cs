@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.UI;
 
 //Nedokazem prist na to ako by som mohol public access modifiers zmenit na privatne alebo ine,
 //Neviem ci by to malo nejaky dopad na nieco, ale bolo by to cool
@@ -11,36 +13,32 @@ using UnityEngine.Audio;
 public class MusicSettings : MonoBehaviour
 {
     [SerializeField] private AudioMixer MainAudioMixer;
+    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private string volumeParameter = "masterVolume";
+    
+    //Loadne to presety
 
+    //Zachytava zmeny na slideri a spusti SetVolume
+    private void Awake()
+    {
+        volumeSlider.onValueChanged.AddListener(SetVolume);
+    }
+    //Ukladanie volume pri vypnuti
+    private void OnDisable()
+    {
+        PlayerPrefs.SetFloat(volumeParameter,volumeSlider.value);
+    }
+    
+    //na starte to nacita ulozene hodnoty
     void Start()
     {
-        
+        volumeSlider.value = PlayerPrefs.GetFloat(volumeParameter, volumeSlider.value);
     }
     
-    public void SetMasterVolume(float sliderValue)
+    //Nastavovanie hodnot
+    private void SetVolume(float floatValue)
     {
-        MainAudioMixer.SetFloat("masterVolume", DBconvert(sliderValue)); //Tato diablova sranda meni float na decibel cez Logaritmus
-    }
-
-    public void SetMusicVolume(float sliderValue)
-    {
-        MainAudioMixer.SetFloat("musicVolume", DBconvert(sliderValue));
-    }
-
-    public void SetEffectsVolume(float sliderValue)
-    {
-        MainAudioMixer.SetFloat("effectsVolume", DBconvert(sliderValue));
+        MainAudioMixer.SetFloat(volumeParameter, Mathf.Log(floatValue) * 20);
     }
     
-    //Konvertuje float na decibely cez logaritmy
-    private float DBconvert(float floatValue)
-    {
-        return (Mathf.Log10(floatValue) * 20);
-    }
-/*
-    private void SaveVolume()
-    {
-        PlayerPrefs.SetFloat("masterVolume",);
-    }
-*/
 }

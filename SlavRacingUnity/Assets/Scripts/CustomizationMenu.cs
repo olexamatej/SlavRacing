@@ -8,14 +8,10 @@ using UnityEngine.UI;
 
 public class CustomizationMenu : MonoBehaviour
 {
-
-
     public class vyfuk
     {
         private string nazov;
         private byte[] img;
-        
-
         public vyfuk(string path)
         {
             List<string> vyfukfile = File.ReadAllLines(path + "/config.txt").ToList();
@@ -94,7 +90,7 @@ public class CustomizationMenu : MonoBehaviour
 
         foreach(vyfuk v in vyfuky)
         {
-            GameObject go = new GameObject(v.getNazov());//vytvor poližku výfuku v UI a nastav jej parametre
+            GameObject go = new GameObject(v.getNazov());//vytvor položku výfuku v UI a nastav jej parametre
 
             go.AddComponent<CanvasRenderer>();
 
