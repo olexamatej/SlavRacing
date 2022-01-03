@@ -4,7 +4,7 @@ using UnityEngine;
 using System.IO;
 using System.Linq;
 using UnityEngine.UI;
-
+using UnityEngine.EventSystems;
 
 public class CustomizationMenu : MonoBehaviour
 {
@@ -103,6 +103,12 @@ public class CustomizationMenu : MonoBehaviour
             texture.name = "texture";
             NewImage.texture = texture;
 
+            EventTrigger et = go.AddComponent<EventTrigger>();
+            EventTrigger.Entry entry = new EventTrigger.Entry();
+            entry.eventID = EventTriggerType.PointerClick;
+            entry.callback.AddListener((eventData) => { clickEvent(v.getNazov()); });
+            et.triggers.Add(entry);
+
             go.transform.parent = upgrades.transform;
             go.transform.localPosition = new Vector3(posun, -190, 0);
             go.transform.localScale = new Vector3(1, 1, 1);
@@ -122,5 +128,10 @@ public class CustomizationMenu : MonoBehaviour
     void nacitajFarby()
     {
 
+    }
+
+    void clickEvent(string msg)
+    {
+        Debug.Log(msg);
     }
 }
