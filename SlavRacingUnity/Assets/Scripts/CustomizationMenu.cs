@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using System;
 
 public class CustomizationMenu : MonoBehaviour
 {
@@ -115,7 +116,7 @@ public class CustomizationMenu : MonoBehaviour
             go.SetActive(true);
 
             posun += velkostPosunu;//aby ïalšia položka bola viac vpravo
-
+            
 
         }
     }
