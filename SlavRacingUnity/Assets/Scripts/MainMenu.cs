@@ -7,16 +7,15 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     public GameObject CustomizationMenu;
-   
+    public GameObject LevelManager;
     
     void Start()
     {
         CustomizationMenu.SetActive(false);
-        
+        LevelManager.SetActive(false);
     }
     public void PlayGame()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
     
     public void QuitGame()

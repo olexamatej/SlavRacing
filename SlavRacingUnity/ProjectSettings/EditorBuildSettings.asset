@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 6d3142ed5d1c53b4eae5f8dd5ec25347
   - enabled: 1
+    path: Assets/Scenes/LoadingScreen.unity
+    guid: 3d43ecfc98e316242a5b0242652b296b
+  - enabled: 1
     path: Assets/Scenes/TrainingMap.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 0
