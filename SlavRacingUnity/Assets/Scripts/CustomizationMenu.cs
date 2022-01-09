@@ -9,22 +9,69 @@ using System;
 
 public class CustomizationMenu : MonoBehaviour
 {
+    public class parametreVylepsenia
+    {
+        private string typ;
+        private float hodnota;
+
+        public parametreVylepsenia(string typ, float hodnota)
+        {
+            this.typ = typ;
+            this.hodnota = hodnota;
+        }
+    }
     public class vylepsenie
     {
         private string nazov;
         private byte[] img;
+        private List<parametreVylepsenia> parametre;
+        private string typ;
         private Material mat;
-        public vylepsenie(string path)
+        private Mesh obj;
+        public vylepsenie(string path, string typ)
         {
-            List<string> vyfukfile = File.ReadAllLines(path + "/config.txt").ToList();
-            nazov = vyfukfile[0];
-            img = File.ReadAllBytes(path + "/vylepsenie.png");
-            if (path.Contains("farba"))
+            this.typ = typ;
+
+            //TextAsset txt = (TextAsset)Resources.Load(path + "/config.txt", typeof(TextAsset));
+            //Debug.Log(txt.text);
+            List<string> upgfile = File.ReadAllLines(Application.dataPath + "/" + path + "/config.txt").ToList();
+
+            nazov = upgfile[0];
+
+            upgfile.RemoveAt(0);
+
+            if (upgfile.Count > 0)
             {
-                mat = Resources.Load(vyfukfile[1] , typeof(Material)) as Material;
+                foreach(string s in upgfile)
+                {
+                    parametre.Add(new parametreVylepsenia(s.Split(':')[0], float.Parse(s.Split(':')[1])));
+                }
             }
-            
-            
+            else
+            {
+                parametre = null;
+            }
+
+            img = File.ReadAllBytes(Application.dataPath + "/" + path + "/texture.png");
+
+            if (typ == "farba" || typ == "spoiler" || typ == "vyfuk")
+            {
+                Debug.Log(path + "/material.mat");
+                mat = Resources.Load("material" , typeof(Material)) as Material;
+            }
+            else
+            {
+                mat = null;
+            }
+
+            if (typ == "spoiler" || typ == "vyfuk")
+            {
+                obj = Resources.Load(path + "/object.fbx", typeof(Mesh)) as Mesh;
+            }
+            else
+            {
+                obj = null;
+            }
         }
 
         public string getNazov()
@@ -41,6 +88,11 @@ public class CustomizationMenu : MonoBehaviour
         {
             return mat;
         }
+
+        public string getTyp()
+        {
+            return typ;
+        }
     }
 
     const int velkostPosunu = 350;
@@ -48,8 +100,8 @@ public class CustomizationMenu : MonoBehaviour
     public GameObject upgrades;
     public GameObject autoObj;
     string auto = "felicia";
-    
-    string path = Directory.GetCurrentDirectory() + "/Assets/Gamefolders/customization/felicia/";
+    //ZAKOMENTOVANE LEBO ERRORY :)
+    string path = "Resources/customization/felicia/";
     List<vylepsenie> vyfuky = new List<vylepsenie>();
     List<vylepsenie> spoilery = new List<vylepsenie>();
     List<vylepsenie> farby = new List<vylepsenie>();
@@ -86,32 +138,32 @@ public class CustomizationMenu : MonoBehaviour
         }
     }
 
-    bool loadniTuningy()//nacita vsetky tuningy do premenných
+    bool loadniTuningy()//nacita vsetky tuningy do premennï¿½ch
     {
-        string[] folders = Directory.GetDirectories(path + "vyfuky/");
+        string[] folders = Directory.GetDirectories(Application.dataPath + "/" + path + "vyfuky/");
         foreach(string folder in folders)
         {
-            vyfuky.Add(new vylepsenie(folder));
+            vyfuky.Add(new vylepsenie(path + "vyfuky/" + Path.GetFileName(folder), "vyfuk"));
         }
 
-        folders = Directory.GetDirectories(path + "spoilery/");
+        folders = Directory.GetDirectories(Application.dataPath + "/" + path + "spoilery/");
         foreach (string folder in folders)
         {
-            spoilery.Add(new vylepsenie(folder));
+            spoilery.Add(new vylepsenie(path + "spoilery/" + Path.GetFileName(folder), "spoiler"));
         }
 
-        folders = Directory.GetDirectories(path + "farby/");
+        folders = Directory.GetDirectories(Application.dataPath + "/" + path + "farby/");
         foreach (string folder in folders)
         {
             Debug.Log(farby.Count);
-            farby.Add(new vylepsenie(folder));
+            farby.Add(new vylepsenie(path + "farby/" + Path.GetFileName(folder) , "farba"));
         }
         Debug.Log(farby.Count);
         return true;
         
     }
 
-    void nacitajMenu()//vybere z ktorého tuningu sa aktualne vyberá
+    void nacitajMenu()//vybere z ktorï¿½ho tuningu sa aktualne vyberï¿½
     {
         foreach (Transform child in upgrades.transform)
         {
@@ -121,26 +173,27 @@ public class CustomizationMenu : MonoBehaviour
         switch (selectedMenu)
         {
             case 0:
-                nacitajVyfuky();
+                upgrades.name = "Vyfuky";
+                vykresliVylepsenie(vyfuky);
                 break;
             case 1:
-                nacitajSpoilery();
+                upgrades.name = "Spoilery";
+                vykresliVylepsenie(spoilery);
                 break;
             case 2:
-                nacitajFarby();
+                upgrades.name = "Farby";
+                vykresliVylepsenie(farby);
                 break;
         }
     }
 
-    void nacitajVyfuky()
+    void vykresliVylepsenie(List<vylepsenie> vylepsenia)
     {
-        upgrades.name = "Vyfuky";
-
         int posun = defposun;
 
-        foreach (vylepsenie v in vyfuky)
+        foreach (vylepsenie v in vylepsenia)
         {
-            GameObject go = new GameObject(v.getNazov());//vytvor položku výfuku v UI a nastav jej parametre
+            GameObject go = new GameObject(v.getNazov());//vytvor poloï¿½ku vï¿½fuku v UI a nastav jej parametre
 
             go.AddComponent<CanvasRenderer>();
 
@@ -156,7 +209,15 @@ public class CustomizationMenu : MonoBehaviour
             EventTrigger et = go.AddComponent<EventTrigger>();
             EventTrigger.Entry entry = new EventTrigger.Entry();
             entry.eventID = EventTriggerType.PointerClick;
-            entry.callback.AddListener((eventData) => { clickVyfuk(v); });
+            entry.callback.AddListener((eventData) => { 
+                    if (PlayerPrefs.GetString(v.getTyp()) != v.getNazov())
+                    {
+                        PlayerPrefs.SetString(v.getTyp(), v.getNazov());
+                        autoObj.GetComponent<MeshRenderer>().material = v.getMaterial();
+                        Debug.Log(v.getNazov());
+                    }
+                
+            });
             et.triggers.Add(entry);
 
             go.transform.parent = upgrades.transform;
@@ -164,80 +225,9 @@ public class CustomizationMenu : MonoBehaviour
             go.transform.localScale = new Vector3(1, 1, 1);
             go.SetActive(true);
 
-            posun += velkostPosunu;//aby ïalšia položka bola viac vpravo
+            posun += velkostPosunu;//aby ï¿½alï¿½ia poloï¿½ka bola viac vpravo
             
-
         }
     }
 
-    void nacitajSpoilery()
-    {
-
-    }
-
-    void nacitajFarby()
-    {
-        upgrades.name = "Farby";
-
-        int posun = defposun;
-
-        foreach (vylepsenie v in farby)
-        {
-            GameObject go = new GameObject(v.getNazov());//vytvor položku výfuku v UI a nastav jej parametre
-
-            go.AddComponent<CanvasRenderer>();
-
-            RectTransform rc = go.AddComponent<RectTransform>();
-            rc.sizeDelta = new Vector2(300, 200);
-
-            RawImage NewImage = go.AddComponent<RawImage>();
-            Texture2D texture = new Texture2D(300, 200);
-            texture.LoadImage(v.getImg());
-            texture.name = "texture";
-            NewImage.texture = texture;
-
-            EventTrigger et = go.AddComponent<EventTrigger>();
-            EventTrigger.Entry entry = new EventTrigger.Entry();
-            entry.eventID = EventTriggerType.PointerClick;
-            entry.callback.AddListener((eventData) => { clickFarba(v); });
-            et.triggers.Add(entry);
-
-            go.transform.parent = upgrades.transform;
-            go.transform.localPosition = new Vector3(posun, -190, 0);
-            go.transform.localScale = new Vector3(1, 1, 1);
-            go.SetActive(true);
-
-            posun += velkostPosunu;//aby ïalšia položka bola viac vpravo
-
-
-        }
-    }
-
-    void clickVyfuk(vylepsenie v)
-    {
-        if (PlayerPrefs.GetString("vyfuk") != v.getNazov())
-        {
-            PlayerPrefs.SetString("vyfuk", v.getNazov());
-            Debug.Log(v.getNazov());
-        }       
-    }
-
-    void clickSpoiler(vylepsenie v)
-    {
-        if (PlayerPrefs.GetString("spoiler") != v.getNazov())
-        {
-            PlayerPrefs.SetString("spoiler", v.getNazov());
-            Debug.Log(v.getNazov());
-        }
-    }
-
-    void clickFarba(vylepsenie v)
-    {
-        if (PlayerPrefs.GetString("farba") != v.getNazov())
-        {
-            PlayerPrefs.SetString("farba", v.getNazov());
-            autoObj.GetComponent<MeshRenderer>().material = v.getMaterial();
-            Debug.Log(v.getNazov());
-        }
-    }
 }
