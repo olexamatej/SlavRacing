@@ -9,9 +9,15 @@ public class SettingsMenu : MonoBehaviour
 {
     public GameObject Settings;
 
+    public Dropdown Graphics;
+    public Toggle FullScreenToggle;
+    
     void Start()
     {
         Settings.SetActive(false);
+        FullScreenToggle.isOn = (PlayerPrefs.GetInt("fullscreen") == 1);
+        Debug.Log("bruh");
+        Debug.Log(PlayerPrefs.GetInt("fullscreen") == 1);
     }
 
     void Update()
@@ -22,4 +28,19 @@ public class SettingsMenu : MonoBehaviour
             Settings.SetActive(false);
         }
     }
+    
+    public void SetFullScreen(bool isFullscreen)
+    {
+        Screen.fullScreen = isFullscreen;
+        Debug.Log(isFullscreen);
+        PlayerPrefs.SetInt("fullscreen", isFullscreen? 1 : 0);
+    }
+
+    public void setQuality(int qualityIndex)
+    {
+        QualitySettings.SetQualityLevel(qualityIndex);
+    }
+    
+    
+    
 }

@@ -48,7 +48,7 @@ public class CustomizationMenu : MonoBehaviour
     public GameObject upgrades;
     public GameObject autoObj;
     string auto = "felicia";
-    //ZAKOMENTOVANE LEBO ERRORY :)
+    
     string path = Directory.GetCurrentDirectory() + "/Assets/Gamefolders/customization/felicia/";
     List<vylepsenie> vyfuky = new List<vylepsenie>();
     List<vylepsenie> spoilery = new List<vylepsenie>();
