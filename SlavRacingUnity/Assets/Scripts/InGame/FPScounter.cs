@@ -13,24 +13,42 @@ public class FPScounter : MonoBehaviour
     private float refreshTime = 0.1f;
     
     public TextMeshProUGUI fpsDisplay;
+    public Toggle fpsToggle;
+    
+    public void ActivateFPS(bool activation)
+    {
+        fpsToggle.isOn = activation;
+        PlayerPrefs.SetInt("fpsCounter", activation? 1 : 0);
+    }
+    
+    void Start()
+    {
+        fpsToggle.isOn = (PlayerPrefs.GetInt("fpsCounter") == 1);
+        
+        
+    }
     
     void Update()
     {   
-        //kontroluje cas a refreshtime, pripocitava cas a frames
-        if (timeCount < refreshTime)
-        {
-            timeCount += Time.deltaTime;
-            frameCount++;
-        }
-        //vypocita momentalne FPS, zapise a zresetuje premenne
-        else
-        {
-            float lastFramerate = frameCount / timeCount;
-            frameCount = 0;
-            timeCount = 0.0f;
-            fpsDisplay.text = lastFramerate.ToString("000");  //FORMAT JE NA 3 DECIMALNE CISLA, V PRIPADE INEHO FORMATU KLUDNE VYMENIT
-        }
-
-       
+       if(fpsToggle.isOn == true){
+            //kontroluje cas a refreshtime, pripocitava cas a frames
+            if (timeCount < refreshTime)
+            {
+                timeCount += Time.deltaTime;
+                frameCount++;
+            }
+            //vypocita momentalne FPS, zapise a zresetuje premenne
+            else
+            {
+                float lastFramerate = frameCount / timeCount;
+                frameCount = 0;
+                timeCount = 0.0f;
+                fpsDisplay.text = lastFramerate.ToString("000");  //FORMAT JE NA 3 DECIMALNE CISLA, V PRIPADE INEHO FORMATU KLUDNE VYMENIT
+            }
+       }
+       else
+       {
+           fpsDisplay.text = "";
+       } 
     }
 }

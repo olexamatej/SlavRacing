@@ -15,8 +15,13 @@ public class PauseMenu : MonoBehaviour
         pauseMenu.SetActive(false);
     }
 
+    void Awake()
+    {
+        ResumeGame();
+    }
     void Update()
     {
+        
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             Debug.Log("XDD");

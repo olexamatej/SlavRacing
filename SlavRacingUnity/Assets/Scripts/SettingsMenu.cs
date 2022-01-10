@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Audio;
@@ -9,15 +10,17 @@ public class SettingsMenu : MonoBehaviour
 {
     public GameObject Settings;
 
-    public Dropdown Graphics;
+    public TMP_Dropdown Graphics;
     public Toggle FullScreenToggle;
     
     void Start()
     {
         Settings.SetActive(false);
-        FullScreenToggle.isOn = (PlayerPrefs.GetInt("fullscreen") == 1);
         Debug.Log("bruh");
         Debug.Log(PlayerPrefs.GetInt("fullscreen") == 1);
+        FullScreenToggle.isOn = (PlayerPrefs.GetInt("fullscreen") == 1);
+        SetQuality(PlayerPrefs.GetInt("qualityLevel"));
+        Graphics.value = PlayerPrefs.GetInt("qualityLevel");
     }
 
     void Update()
@@ -36,9 +39,10 @@ public class SettingsMenu : MonoBehaviour
         PlayerPrefs.SetInt("fullscreen", isFullscreen? 1 : 0);
     }
 
-    public void setQuality(int qualityIndex)
+    public void SetQuality(int qualityIndex)
     {
         QualitySettings.SetQualityLevel(qualityIndex);
+        PlayerPrefs.SetInt("qualityLevel",qualityIndex);
     }
     
     
