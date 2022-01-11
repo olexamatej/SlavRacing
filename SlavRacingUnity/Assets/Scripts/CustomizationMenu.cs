@@ -144,7 +144,7 @@ public class CustomizationMenu : MonoBehaviour
         }
     }
 
-    bool loadniTuningy()//nacita vsetky tuningy do premenných
+    bool loadniTuningy()//nacita vsetky tuningy do premennï¿½ch
     {
         string[] folders = Directory.GetDirectories(Application.dataPath + "/" + path + "vyfuky/");
         foreach(string folder in folders)
@@ -169,7 +169,7 @@ public class CustomizationMenu : MonoBehaviour
         
     }
 
-    void nacitajMenu()//vybere z ktorého tuningu sa aktualne vyberá
+    void nacitajMenu()//vybere z ktorï¿½ho tuningu sa aktualne vyberï¿½
     {
         foreach (Transform child in upgrades.transform)
         {
@@ -199,7 +199,7 @@ public class CustomizationMenu : MonoBehaviour
 
         foreach (vylepsenie v in vylepsenia)
         {
-            GameObject go = new GameObject(v.getNazov());//vytvor položku výfuku v UI a nastav jej parametre
+            GameObject go = new GameObject(v.getNazov());//vytvor poloï¿½ku vï¿½fuku v UI a nastav jej parametre
 
             go.AddComponent<CanvasRenderer>();
 
@@ -243,7 +243,7 @@ public class CustomizationMenu : MonoBehaviour
             go.transform.localScale = new Vector3(1, 1, 1);
             go.SetActive(true);
 
-            posun += velkostPosunu;//aby ïalšia položka bola viac vpravo
+            posun += velkostPosunu;//aby ï¿½alï¿½ia poloï¿½ka bola viac vpravo
             
         }
     }

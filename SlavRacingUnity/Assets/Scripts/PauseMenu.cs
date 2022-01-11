@@ -8,16 +8,20 @@ public class PauseMenu : MonoBehaviour
 {
     public GameObject pauseMenu;
     public static bool isPaused;
-    
+    public GameObject UI;
     
     void Start()
     {
         pauseMenu.SetActive(false);
-       // SettingsMenu.SetActive(false);
     }
 
+    void Awake()
+    {
+        ResumeGame();
+    }
     void Update()
     {
+        
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             Debug.Log("XDD");
@@ -37,6 +41,7 @@ public class PauseMenu : MonoBehaviour
     public void PauseGame()
     {
         pauseMenu.SetActive(true);
+        UI.SetActive(false);
         Time.timeScale = 0f;
         isPaused = true;
     }
@@ -44,8 +49,10 @@ public class PauseMenu : MonoBehaviour
     public void ResumeGame()
     {
         pauseMenu.SetActive(false);
+        UI.SetActive(true);
         Time.timeScale = 1f;
         isPaused = false;
+        
     }
 
     public void LoadMenu()

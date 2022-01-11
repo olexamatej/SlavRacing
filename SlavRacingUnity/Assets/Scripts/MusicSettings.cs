@@ -5,9 +5,6 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 
-//Nedokazem prist na to ako by som mohol public access modifiers zmenit na privatne alebo ine,
-//Neviem ci by to malo nejaky dopad na nieco, ale bolo by to cool
-
 //NOTE: Funkcia ktora zistuje meno funkcie je neskutocne pomala, nepouzivat
 
 public class MusicSettings : MonoBehaviour

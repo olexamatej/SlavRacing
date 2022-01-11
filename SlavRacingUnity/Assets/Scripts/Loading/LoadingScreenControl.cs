@@ -11,6 +11,8 @@ public class LoadingScreenControl : MonoBehaviour
    public GameObject Notification;
    private AsyncOperation async;
 
+   
+   
    public void Start()
    {
       Notification.SetActive(false);
@@ -32,6 +34,7 @@ public class LoadingScreenControl : MonoBehaviour
             if(Input.GetKeyDown(KeyCode.Space))
             {
                loading.allowSceneActivation = true;
+               
             }
          }
 

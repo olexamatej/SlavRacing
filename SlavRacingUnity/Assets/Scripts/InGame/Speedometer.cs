@@ -22,7 +22,7 @@ public class Speedometer : MonoBehaviour
     {   
         
         speed = (float)Math.Round(target.velocity.magnitude * 3.6f,1);
-        Debug.Log(speed);
+        //Debug.Log(speed);
         
         if(speed != null){
             stick.localEulerAngles =
