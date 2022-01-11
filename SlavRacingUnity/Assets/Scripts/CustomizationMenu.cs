@@ -27,7 +27,7 @@ public class CustomizationMenu : MonoBehaviour
         private List<parametreVylepsenia> parametre;
         private string typ;
         private Material mat;
-        private Mesh obj;
+        private GameObject obj;
         public vylepsenie(string path, string typ)
         {
             this.typ = typ;
@@ -54,10 +54,10 @@ public class CustomizationMenu : MonoBehaviour
 
             img = File.ReadAllBytes(Application.dataPath + "/" + path + "/texture.png");
 
-            if (typ == "farba" || typ == "spoiler" || typ == "vyfuk")
+            if (typ == "farba" || typ == "spoiler" || typ == "customization/felicia/")
             {
-                Debug.Log(path + "/material.mat");
-                mat = Resources.Load("material" , typeof(Material)) as Material;
+                //Debug.Log(path.Substring(10) + "/material.mat");
+                mat = Resources.Load( path.Substring(10) + "/material", typeof(Material)) as Material;
             }
             else
             {
@@ -66,7 +66,7 @@ public class CustomizationMenu : MonoBehaviour
 
             if (typ == "spoiler" || typ == "vyfuk")
             {
-                obj = Resources.Load(path + "/object.fbx", typeof(Mesh)) as Mesh;
+                obj = Resources.Load(path + "/object", typeof(GameObject)) as GameObject;
             }
             else
             {
@@ -93,12 +93,18 @@ public class CustomizationMenu : MonoBehaviour
         {
             return typ;
         }
+
+        public GameObject GetObj()
+        {
+            return obj;
+        }
     }
 
     const int velkostPosunu = 350;
     const int defposun = 75;
     public GameObject upgrades;
     public GameObject autoObj;
+    public GameObject vyfukObj;
     string auto = "felicia";
     //ZAKOMENTOVANE LEBO ERRORY :)
     string path = "Resources/customization/felicia/";
@@ -210,10 +216,22 @@ public class CustomizationMenu : MonoBehaviour
             EventTrigger.Entry entry = new EventTrigger.Entry();
             entry.eventID = EventTriggerType.PointerClick;
             entry.callback.AddListener((eventData) => { 
+
                     if (PlayerPrefs.GetString(v.getTyp()) != v.getNazov())
                     {
                         PlayerPrefs.SetString(v.getTyp(), v.getNazov());
+                        if(v.getTyp()=="farba")
+                    {
                         autoObj.GetComponent<MeshRenderer>().material = v.getMaterial();
+                    }
+                        else if(v.getTyp() == "vyfuk")
+                    {
+                        GameObject vyf = Instantiate(v.GetObj());
+                        vyf.transform.parent = vyfukObj.transform;
+                        vyf.SetActive(true);
+                    }
+                        
+                        
                         Debug.Log(v.getNazov());
                     }
                 
