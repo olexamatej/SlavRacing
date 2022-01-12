@@ -1,9 +1,19 @@
 fileFormatVersion: 2
-guid: 19777bfc34cabb34296bf72c6fb27774
+guid: a1daa67e19e4bb948b51d34bd9ddb18b
 ModelImporter:
   serializedVersion: 20200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dvere
+    second: {fileID: 2100000, guid: 8f6f5de5be8134042a7b0e5f6e69e638, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stena
+    second: {fileID: 2100000, guid: 6ba3a2def88029046924e89d6458e84c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -34,7 +44,7 @@ ModelImporter:
     isReadable: 0
   meshes:
     lODScreenPercentages: []
-    globalScale: 100
+    globalScale: 1
     meshCompression: 0
     addColliders: 0
     useSRGBMaterialColor: 1

@@ -19,6 +19,11 @@ public class CustomizationMenu : MonoBehaviour
             this.typ = typ;
             this.hodnota = hodnota;
         }
+
+        public String getAsStr()
+        {
+            return typ + " +" + hodnota + "%";
+        }
     }
     public class vylepsenie
     {
@@ -27,7 +32,7 @@ public class CustomizationMenu : MonoBehaviour
         private List<parametreVylepsenia> parametre;
         private string typ;
         private Material mat;
-        private GameObject obj;
+        private Mesh obj;
         public vylepsenie(string path, string typ)
         {
             this.typ = typ;
@@ -39,17 +44,13 @@ public class CustomizationMenu : MonoBehaviour
             nazov = upgfile[0];
 
             upgfile.RemoveAt(0);
-
+            parametre = new List<parametreVylepsenia>();
             if (upgfile.Count > 0)
             {
                 foreach(string s in upgfile)
                 {
                     parametre.Add(new parametreVylepsenia(s.Split(':')[0], float.Parse(s.Split(':')[1])));
                 }
-            }
-            else
-            {
-                parametre = null;
             }
 
             img = File.ReadAllBytes(Application.dataPath + "/" + path + "/texture.png");
@@ -66,7 +67,7 @@ public class CustomizationMenu : MonoBehaviour
 
             if (typ == "spoiler" || typ == "vyfuk")
             {
-                obj = Resources.Load(path + "/object", typeof(GameObject)) as GameObject;
+                obj = Resources.Load(path.Substring(10) + "/object", typeof(Mesh)) as Mesh;
             }
             else
             {
@@ -94,17 +95,28 @@ public class CustomizationMenu : MonoBehaviour
             return typ;
         }
 
-        public GameObject GetObj()
+        public Mesh GetObj()
         {
             return obj;
+        }
+
+        public String getParametre()
+        {
+            String output = "";
+            foreach(parametreVylepsenia p in parametre)
+            {
+                output += p.getAsStr() + Environment.NewLine;
+            }
+            return output;
         }
     }
 
     const int velkostPosunu = 350;
     const int defposun = 75;
-    public GameObject upgrades;
+    public GameObject upgradesObj;
     public GameObject autoObj;
     public GameObject vyfukObj;
+    public GameObject paramsObj;
     string auto = "felicia";
     //ZAKOMENTOVANE LEBO ERRORY :)
     string path = "Resources/customization/felicia/";
@@ -171,23 +183,24 @@ public class CustomizationMenu : MonoBehaviour
 
     void nacitajMenu()//vybere z ktor�ho tuningu sa aktualne vyber�
     {
-        foreach (Transform child in upgrades.transform)
+        foreach (Transform child in upgradesObj.transform)
         {
             Destroy(child.gameObject);
         }
 
+        Text uText = upgradesObj.GetComponent<Text>();
         switch (selectedMenu)
         {
             case 0:
-                upgrades.name = "Vyfuky";
+                uText.text = "Vyfuky";
                 vykresliVylepsenie(vyfuky);
                 break;
             case 1:
-                upgrades.name = "Spoilery";
+                uText.text = "Spoilery";
                 vykresliVylepsenie(spoilery);
                 break;
             case 2:
-                upgrades.name = "Farby";
+                uText.text = "Farby";
                 vykresliVylepsenie(farby);
                 break;
         }
@@ -226,19 +239,18 @@ public class CustomizationMenu : MonoBehaviour
                     }
                         else if(v.getTyp() == "vyfuk")
                     {
-                        GameObject vyf = Instantiate(v.GetObj());
-                        vyf.transform.parent = vyfukObj.transform;
-                        vyf.SetActive(true);
+                        vyfukObj.GetComponent<MeshFilter>().sharedMesh = v.GetObj();
+                        vyfukObj.GetComponent<MeshRenderer>().material = v.getMaterial();
                     }
-                        
-                        
+
+                    paramsObj.GetComponent<Text>().text = v.getParametre();//vypíše parametre vybraného vylepšenia
                         Debug.Log(v.getNazov());
-                    }
+            }
                 
             });
             et.triggers.Add(entry);
 
-            go.transform.parent = upgrades.transform;
+            go.transform.parent = upgradesObj.transform;
             go.transform.localPosition = new Vector3(posun, -190, 0);
             go.transform.localScale = new Vector3(1, 1, 1);
             go.SetActive(true);
