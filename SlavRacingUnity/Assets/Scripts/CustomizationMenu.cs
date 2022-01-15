@@ -32,7 +32,7 @@ public class CustomizationMenu : MonoBehaviour
         private List<parametreVylepsenia> parametre;
         private string typ;
         private Material mat;
-        private Mesh obj;
+        private GameObject obj;
         public vylepsenie(string path, string typ)
         {
             this.typ = typ;
@@ -55,9 +55,9 @@ public class CustomizationMenu : MonoBehaviour
 
             img = File.ReadAllBytes(Application.dataPath + "/" + path + "/texture.png");
 
-            if (typ == "farba" || typ == "spoiler" || typ == "customization/felicia/")
+            if (typ == "farba")
             {
-                //Debug.Log(path.Substring(10) + "/material.mat");
+                Debug.Log(path.Substring(10) + "/material");
                 mat = Resources.Load( path.Substring(10) + "/material", typeof(Material)) as Material;
             }
             else
@@ -67,7 +67,7 @@ public class CustomizationMenu : MonoBehaviour
 
             if (typ == "spoiler" || typ == "vyfuk")
             {
-                obj = Resources.Load(path.Substring(10) + "/object", typeof(Mesh)) as Mesh;
+                obj = Resources.Load(path.Substring(10) + "/object", typeof(GameObject)) as GameObject;
             }
             else
             {
@@ -95,7 +95,7 @@ public class CustomizationMenu : MonoBehaviour
             return typ;
         }
 
-        public Mesh GetObj()
+        public GameObject GetObj()
         {
             return obj;
         }
@@ -114,12 +114,16 @@ public class CustomizationMenu : MonoBehaviour
     const int velkostPosunu = 350;
     const int defposun = 75;
     public GameObject upgradesObj;
-    public GameObject autoObj;
-    public GameObject vyfukObj;
+    public GameObject mainauto;
+    private GameObject autoObj;
+    private GameObject vyfukObj;
+    private GameObject spoilerObj;
     public GameObject paramsObj;
-    string auto = "felicia";
-    //ZAKOMENTOVANE LEBO ERRORY :)
-    string path = "Resources/customization/felicia/";
+    public GameObject SelectedObjBorder;
+    public GameObject nazovAutaUI;
+    List<string> auta;
+    string auto;
+    string path;
     List<vylepsenie> vyfuky = new List<vylepsenie>();
     List<vylepsenie> spoilery = new List<vylepsenie>();
     List<vylepsenie> farby = new List<vylepsenie>();
@@ -127,12 +131,15 @@ public class CustomizationMenu : MonoBehaviour
 
     void Start()
     {
-        Debug.Log("ide to vobec ?");
-        if (loadniTuningy())
+        PlayerPrefs.SetString("auto", "felicia");//docasne riesenie nech necrashne
+        if(loadniAuta())
         {
-            /*Debug.Log("Loadnute vyfuky");
-            Debug.Log(vyfuky.Count);*/
-            nacitajMenu();
+            auto = PlayerPrefs.GetString("auto");
+            path = "Resources/customization/" + auto + "/";
+            nazovAutaUI.GetComponent<Text>().text = auto;
+
+            vykresliAuto();
+
         }
     }
 
@@ -155,6 +162,17 @@ public class CustomizationMenu : MonoBehaviour
             }
         }
     }
+    bool loadniAuta()
+    {
+        auta = new List<string>();
+        foreach (string auto in Directory.GetDirectories(Application.dataPath + "/Resources/customization/"))
+        {
+
+            //Debug.Log(Path.GetFileName(auto));
+            auta.Add(Path.GetFileName(auto));
+        }
+        return true;
+    }
 
     bool loadniTuningy()//nacita vsetky tuningy do premenn�ch
     {
@@ -170,13 +188,13 @@ public class CustomizationMenu : MonoBehaviour
             spoilery.Add(new vylepsenie(path + "spoilery/" + Path.GetFileName(folder), "spoiler"));
         }
 
-        folders = Directory.GetDirectories(Application.dataPath + "/" + path + "farby/");
+        folders = Directory.GetDirectories(Application.dataPath + "/" + path + "farby/");       
         foreach (string folder in folders)
         {
-            Debug.Log(farby.Count);
+            //Debug.Log(farby.Count);
             farby.Add(new vylepsenie(path + "farby/" + Path.GetFileName(folder) , "farba"));
         }
-        Debug.Log(farby.Count);
+        
         return true;
         
     }
@@ -225,39 +243,109 @@ public class CustomizationMenu : MonoBehaviour
             texture.name = "texture";
             NewImage.texture = texture;
 
+            //NewImage.color = new Color(255,255,255,50);
+
             EventTrigger et = go.AddComponent<EventTrigger>();
             EventTrigger.Entry entry = new EventTrigger.Entry();
             entry.eventID = EventTriggerType.PointerClick;
-            entry.callback.AddListener((eventData) => { 
-
-                    if (PlayerPrefs.GetString(v.getTyp()) != v.getNazov())
-                    {
-                        PlayerPrefs.SetString(v.getTyp(), v.getNazov());
-                        if(v.getTyp()=="farba")
-                    {
-                        autoObj.GetComponent<MeshRenderer>().material = v.getMaterial();
-                    }
-                        else if(v.getTyp() == "vyfuk")
-                    {
-                        vyfukObj.GetComponent<MeshFilter>().sharedMesh = v.GetObj();
-                        vyfukObj.GetComponent<MeshRenderer>().material = v.getMaterial();
-                    }
-
-                    paramsObj.GetComponent<Text>().text = v.getParametre();//vypíše parametre vybraného vylepšenia
-                        Debug.Log(v.getNazov());
-            }
-                
-            });
-            et.triggers.Add(entry);
 
             go.transform.parent = upgradesObj.transform;
             go.transform.localPosition = new Vector3(posun, -190, 0);
             go.transform.localScale = new Vector3(1, 1, 1);
+
+
+            entry.callback.AddListener((eventData) => {
+
+                if (PlayerPrefs.GetString(PlayerPrefs.GetString(auto) + v.getTyp()) != v.getNazov())
+                {
+                    SelectedObjBorder.transform.position = go.transform.position;//nastavý border na vybraný upgrade
+                    PlayerPrefs.SetString(PlayerPrefs.GetString(auto) + v.getTyp(), v.getNazov());
+                    PlayerPrefs.Save();
+
+                    if(v.getTyp()=="farba")
+                    {
+                            autoObj.GetComponent<MeshRenderer>().material = v.getMaterial();
+                    }
+                    else if(v.getTyp() == "vyfuk")
+                    {
+                        foreach (Transform child in vyfukObj.transform)
+                        {
+                            Destroy(child.gameObject);
+                        }
+
+                        GameObject vyf = Instantiate(v.GetObj(), vyfukObj.transform);
+                        vyf.transform.localPosition = new Vector3(0, 0, 0);
+                        
+                     }
+
+                    paramsObj.GetComponent<Text>().text = v.getParametre();//vypíše parametre vybraného vylepšenia
+                        Debug.Log(v.getNazov());
+                }
+                
+            });
+            et.triggers.Add(entry);
+
+            
             go.SetActive(true);
+
+
+            SelectedObjBorder.transform.position = go.transform.position;
+            
 
             posun += velkostPosunu;//aby �al�ia polo�ka bola viac vpravo
             
         }
     }
 
+    void vykresliAuto()
+    {
+        foreach (Transform child in mainauto.transform)
+        {
+            Destroy(child.gameObject);
+        }
+
+        Instantiate(Resources.Load(path.Substring(10) + "pref", typeof(GameObject)) as GameObject, mainauto.transform);
+
+        autoObj = GameObject.FindGameObjectWithTag("autoObj");
+        vyfukObj = GameObject.FindGameObjectWithTag("vyfukObj");
+        spoilerObj = GameObject.FindGameObjectWithTag("spoilerObj");
+
+
+        if (loadniTuningy())
+        {
+            nacitajMenu();
+        }
+
+        autoObj.GetComponent<MeshRenderer>().material = farby[0].getMaterial();
+    }
+
+    public void dalsieAuto()
+    {
+        //Debug.Log(auta.IndexOf(auto) + 1);
+
+        if(auta.IndexOf(auto)+1<auta.Count())
+        {
+            auto = auta[auta.IndexOf(auto) + 1];
+            PlayerPrefs.SetString("auto", auto);
+            PlayerPrefs.Save();
+            path = "Resources/customization/" + auto + "/";
+            nazovAutaUI.GetComponent<Text>().text = auto;
+            //Debug.Log(auto);
+            vykresliAuto();
+        }
+    }
+
+    public void predchadzajuceAuto()
+    {
+        if (auta.IndexOf(auto) > 0)
+        {
+            auto = auta[auta.IndexOf(auto) - 1];
+            PlayerPrefs.SetString("auto", auto);
+            PlayerPrefs.Save();
+            path = "Resources/customization/" + auto + "/";
+            nazovAutaUI.GetComponent<Text>().text = auto;
+            //Debug.Log(auto);
+            vykresliAuto();
+        }
+    }
 }
