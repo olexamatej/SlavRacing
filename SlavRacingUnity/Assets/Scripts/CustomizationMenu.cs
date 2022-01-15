@@ -57,7 +57,7 @@ public class CustomizationMenu : MonoBehaviour
 
             if (typ == "farba")
             {
-                Debug.Log(path.Substring(10) + "/material");
+                //Debug.Log(path.Substring(10) + "/material");
                 mat = Resources.Load( path.Substring(10) + "/material", typeof(Material)) as Material;
             }
             else
@@ -131,7 +131,7 @@ public class CustomizationMenu : MonoBehaviour
 
     void Start()
     {
-        PlayerPrefs.SetString("auto", "felicia");//docasne riesenie nech necrashne
+        //PlayerPrefs.SetString("auto", "škoda 100");//docasne riesenie nech necrashne
         if(loadniAuta())
         {
             auto = PlayerPrefs.GetString("auto");
@@ -147,7 +147,7 @@ public class CustomizationMenu : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.DownArrow))
         {
-            if(selectedMenu<3)
+            if(selectedMenu<2)
             {
                 selectedMenu++;
                 nacitajMenu();
@@ -176,6 +176,10 @@ public class CustomizationMenu : MonoBehaviour
 
     bool loadniTuningy()//nacita vsetky tuningy do premenn�ch
     {
+        vyfuky.Clear();
+        farby.Clear();
+        spoilery.Clear();
+
         string[] folders = Directory.GetDirectories(Application.dataPath + "/" + path + "vyfuky/");
         foreach(string folder in folders)
         {
@@ -205,6 +209,7 @@ public class CustomizationMenu : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
+
 
         Text uText = upgradesObj.GetComponent<Text>();
         switch (selectedMenu)
@@ -256,10 +261,10 @@ public class CustomizationMenu : MonoBehaviour
 
             entry.callback.AddListener((eventData) => {
 
-                if (PlayerPrefs.GetString(PlayerPrefs.GetString(auto) + v.getTyp()) != v.getNazov())
+                if (PlayerPrefs.GetString(PlayerPrefs.GetString("auto") + v.getTyp()) != v.getNazov())
                 {
                     SelectedObjBorder.transform.position = go.transform.position;//nastavý border na vybraný upgrade
-                    PlayerPrefs.SetString(PlayerPrefs.GetString(auto) + v.getTyp(), v.getNazov());
+                    PlayerPrefs.SetString(PlayerPrefs.GetString("auto") + v.getTyp(), v.getNazov());
                     PlayerPrefs.Save();
 
                     if(v.getTyp()=="farba")
@@ -277,8 +282,17 @@ public class CustomizationMenu : MonoBehaviour
                         vyf.transform.localPosition = new Vector3(0, 0, 0);
                         
                      }
+                    else if (v.getTyp() == "spoiler")
+                    {
+                        foreach (Transform child in spoilerObj.transform)
+                        {
+                            Destroy(child.gameObject);
+                        }
 
-                    paramsObj.GetComponent<Text>().text = v.getParametre();//vypíše parametre vybraného vylepšenia
+                        GameObject spo = Instantiate(v.GetObj(), spoilerObj.transform);
+                        spo.transform.localPosition = new Vector3(0, 0, 0);
+                    }
+                        paramsObj.GetComponent<Text>().text = v.getParametre();//vypíše parametre vybraného vylepšenia
                         Debug.Log(v.getNazov());
                 }
                 
@@ -289,7 +303,11 @@ public class CustomizationMenu : MonoBehaviour
             go.SetActive(true);
 
 
-            SelectedObjBorder.transform.position = go.transform.position;
+            if(PlayerPrefs.GetString(PlayerPrefs.GetString("auto") + v.getTyp())==v.getNazov())
+            {
+                SelectedObjBorder.transform.position = go.transform.position;                
+            }
+            
             
 
             posun += velkostPosunu;//aby �al�ia polo�ka bola viac vpravo
@@ -301,10 +319,12 @@ public class CustomizationMenu : MonoBehaviour
     {
         foreach (Transform child in mainauto.transform)
         {
-            Destroy(child.gameObject);
+            DestroyImmediate(child.gameObject);
         }
 
-        Instantiate(Resources.Load(path.Substring(10) + "pref", typeof(GameObject)) as GameObject, mainauto.transform);
+        GameObject autovMape = Instantiate(Resources.Load(path.Substring(10) + "pref", typeof(GameObject)) as GameObject, mainauto.transform);
+        autovMape.transform.localPosition = new Vector3(0, 0, 0);
+
 
         autoObj = GameObject.FindGameObjectWithTag("autoObj");
         vyfukObj = GameObject.FindGameObjectWithTag("vyfukObj");
@@ -316,7 +336,7 @@ public class CustomizationMenu : MonoBehaviour
             nacitajMenu();
         }
 
-        autoObj.GetComponent<MeshRenderer>().material = farby[0].getMaterial();
+        nacitaUpdatyPreAktualneAuto();
     }
 
     public void dalsieAuto()
@@ -347,5 +367,36 @@ public class CustomizationMenu : MonoBehaviour
             //Debug.Log(auto);
             vykresliAuto();
         }
+    }
+
+    void nacitaUpdatyPreAktualneAuto()
+    {
+            foreach(vylepsenie v in vyfuky)
+            {
+                if(PlayerPrefs.GetString(PlayerPrefs.GetString("auto") + v.getTyp()) == v.getNazov())
+                {
+                    GameObject vyf = Instantiate(v.GetObj(), vyfukObj.transform);
+                    vyf.transform.localPosition = new Vector3(0, 0, 0);
+                }
+            }
+
+        foreach (vylepsenie v in spoilery)
+        {
+            if (PlayerPrefs.GetString(PlayerPrefs.GetString("auto") + v.getTyp()) == v.getNazov())
+            {
+                GameObject spo = Instantiate(v.GetObj(), spoilerObj.transform);
+                spo.transform.localPosition = new Vector3(0, 0, 0);
+            }
+        }
+
+        foreach (vylepsenie v in farby)
+        {
+            if (PlayerPrefs.GetString(PlayerPrefs.GetString("auto") + v.getTyp()) == v.getNazov())
+            {
+                autoObj.GetComponent<MeshRenderer>().material = v.getMaterial();
+            }
+        }
+        
+        
     }
 }
