@@ -4845,7 +4845,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ea8f3e26b9b35348be4e0d9a74ac7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetScene: TrainingMap
+  targetScene: WarsawHill
 --- !u!114 &435872200
 MonoBehaviour:
   m_ObjectHideFlags: 0
