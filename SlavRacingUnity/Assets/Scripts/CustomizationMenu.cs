@@ -131,7 +131,7 @@ public class CustomizationMenu : MonoBehaviour
 
     void Start()
     {
-        //PlayerPrefs.SetString("auto", "škoda 100");//docasne riesenie nech necrashne
+        PlayerPrefs.SetString("auto", "Lada Niva");//docasne riesenie nech necrashne
         if(loadniAuta())
         {
             auto = PlayerPrefs.GetString("auto");

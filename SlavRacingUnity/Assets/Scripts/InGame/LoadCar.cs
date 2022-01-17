@@ -11,9 +11,13 @@ public class LoadCar : MonoBehaviour
         string path = "customization/" + PlayerPrefs.GetString("auto");
         GameObject autovMape = Instantiate(Resources.Load(path + "/pref", typeof(GameObject)) as GameObject, carObj.transform);
         autovMape.transform.localPosition = new Vector3(0, 0, 0);
+        autovMape.transform.localRotation = new Quaternion(0,0,0,0); 
+        autovMape.transform.localScale = new Vector3(1, 1, 1);
 
         Debug.Log(path + "/farby/" + PlayerPrefs.GetString(PlayerPrefs.GetString("auto") + "farba") + "/material");
-        GameObject.FindGameObjectWithTag("autoObj").GetComponent<MeshRenderer>().material = Resources.Load(path + "/farby/" + PlayerPrefs.GetString(PlayerPrefs.GetString("auto")+"farba")  + "/material", typeof(Material)) as Material;
+
+        GameObject car = GameObject.FindGameObjectWithTag("autoObj");
+        car.GetComponent<MeshRenderer>().material = Resources.Load(path + "/farby/" + PlayerPrefs.GetString(PlayerPrefs.GetString("auto")+"farba")  + "/material", typeof(Material)) as Material;
         
 
         GameObject vyf = Instantiate(Resources.Load(path + "/vyfuky/" + PlayerPrefs.GetString(PlayerPrefs.GetString("auto") + "vyfuk") + "/object", typeof(GameObject)) as GameObject, GameObject.FindGameObjectWithTag("vyfukObj").transform);
