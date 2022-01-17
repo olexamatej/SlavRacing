@@ -5432,7 +5432,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -5451,7 +5451,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 851504885}
   m_LocalRotation: {x: 0.6287496, y: -0.25535214, z: 0.04221975, w: 0.7332713}
-  m_LocalPosition: {x: -1.13, y: 80.09, z: 0.54}
+  m_LocalPosition: {x: -1.48, y: 79.06, z: 0.62}
   m_LocalScale: {x: 0.6417636, y: 0.81275, z: 0.02617528}
   m_Children: []
   m_Father: {fileID: 0}
@@ -5696,11 +5696,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 05dd7ec922b4a0b49ab17df0ddb53e9d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -383.16397
+      value: -380.98
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 05dd7ec922b4a0b49ab17df0ddb53e9d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -87.89386
+      value: -87.89
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 05dd7ec922b4a0b49ab17df0ddb53e9d, type: 3}
       propertyPath: m_LocalRotation.w
