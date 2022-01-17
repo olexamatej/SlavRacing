@@ -7105,11 +7105,15 @@ Light:
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
 <<<<<<< HEAD
+<<<<<<< HEAD
 <<<<<<< Updated upstream
   m_BoundingSphereOverride: {x: 2.2e-44, y: 1.2305956e-38, z: 1.83693e-40, w: 1.2305956e-38}
 =======
   m_BoundingSphereOverride: {x: 0, y: 4.6e-44, z: 8.454e-42, w: 1.02e-43}
 >>>>>>> Stashed changes
+=======
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+>>>>>>> parent of 27c2a78 (svetlo)
 =======
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
 >>>>>>> parent of 27c2a78 (svetlo)
@@ -7127,11 +7131,15 @@ Transform:
 <<<<<<< Updated upstream
   m_LocalRotation: {x: 0.6287496, y: -0.25535214, z: 0.04221975, w: 0.7332713}
 <<<<<<< HEAD
+<<<<<<< HEAD
   m_LocalPosition: {x: -2.2, y: 76.94, z: 0.8}
 =======
   m_LocalRotation: {x: 0.6993114, y: -0.13297783, z: 0.16876356, w: 0.6817619}
   m_LocalPosition: {x: -1.13, y: 80.09, z: 0.54}
 >>>>>>> Stashed changes
+=======
+  m_LocalPosition: {x: -1.13, y: 80.09, z: 0.54}
+>>>>>>> parent of 27c2a78 (svetlo)
 =======
   m_LocalPosition: {x: -1.13, y: 80.09, z: 0.54}
 >>>>>>> parent of 27c2a78 (svetlo)
