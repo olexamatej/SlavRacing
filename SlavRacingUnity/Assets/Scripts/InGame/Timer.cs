@@ -7,7 +7,7 @@ public class Timer : MonoBehaviour
 {
     public TextMeshProUGUI timer;
 
-    public float timeRemaining = 5.0f;
+    public float timeRemaining = 3.0f;
     public Rigidbody player;
 
     void Start()

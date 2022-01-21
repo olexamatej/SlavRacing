@@ -11,7 +11,7 @@ public class MusicSettings : MonoBehaviour
 {
     [SerializeField] private AudioMixer MainAudioMixer;
     [SerializeField] private Slider volumeSlider;
-    [SerializeField] private string volumeParameter = "masterVolume";
+    [SerializeField] private string volumeParameter;
     
     //Loadne to presety
 
