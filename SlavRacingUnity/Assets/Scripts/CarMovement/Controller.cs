@@ -15,7 +15,7 @@ public class Controller : MonoBehaviour
 
     [SerializeField] driveType drive;
     
-    public float handBrakeFrictionMultiplier = 2f;
+    public float handBrakeFrictionMultiplier = 2;
     private InputManager IM;
     public PauseMenu PM;
     public WheelCollider[] wheels = new WheelCollider[4];
@@ -30,6 +30,7 @@ public class Controller : MonoBehaviour
     void Start()
     {
         getObjects();
+        StartCoroutine(timedLoop());
     }
 
     private void FixedUpdate()
@@ -58,14 +59,16 @@ public class Controller : MonoBehaviour
         
         else if (drive == driveType.rearWheelDrive)
         {
-              
+            for (int i = 2;i < wheels.Length; i++)
+            {
+                wheels[i].motorTorque = IM.vertical * (motorTorque / 2);
+            }   
         }
-        
         else
         {
-            for (int i = 0;i < wheels.Length -2; i++)
+            for (int i = 0;i < wheels.Length-2; i++)
             {
-                wheels[i].motorTorque = IM.vertical * (motorTorque / 4);
+                wheels[i].motorTorque = IM.vertical * (motorTorque / 2);
             } 
         }
 
@@ -154,9 +157,7 @@ public class Controller : MonoBehaviour
 
 			}
         }
-
-        
-		for(int i = 2;i<4 ;i++){
+        for(int i = 2;i<4 ;i++){
 
             WheelHit wheelHit;
 
@@ -168,4 +169,12 @@ public class Controller : MonoBehaviour
 		}
         
 	}
+    
+    //
+        private IEnumerator timedLoop(){
+            while(true){
+                yield return new WaitForSeconds(.7f);
+                radius = 6 + KMH / 20;
+            }
+        }
 }
