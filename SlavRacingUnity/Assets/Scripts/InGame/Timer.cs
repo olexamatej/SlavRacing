@@ -14,7 +14,7 @@ public class Timer : MonoBehaviour
     {
       
     }
-    void Update()
+    void FixedUpdate()
     {
         Countdown();
     }
