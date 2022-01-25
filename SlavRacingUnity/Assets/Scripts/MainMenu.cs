@@ -8,11 +8,13 @@ public class MainMenu : MonoBehaviour
 {
     public GameObject CustomizationMenu;
     public GameObject LevelManager;
+    public GameObject LeadBoard;
     
     void Start()
     {
         CustomizationMenu.SetActive(false);
         LevelManager.SetActive(false);
+        LeadBoard.SetActive(false);
     }
     public void PlayGame()
     {
