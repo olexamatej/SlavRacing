@@ -11303,7 +11303,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ConnectionString: 
-  LeaderBoardText: {fileID: 1131614557}
+  LeaderBoardText: {fileID: 1610158709}
+  ID: 0
 --- !u!1 &1460135101
 GameObject:
   m_ObjectHideFlags: 0
