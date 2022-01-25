@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using UnityEngine.UI;
-//using LootLocker.Requests;
+using LootLocker.Requests;
 
 public class LeadboardLoad : MonoBehaviour
 {
@@ -19,7 +19,17 @@ public class LeadboardLoad : MonoBehaviour
     {
         LeaderBoardText.GetComponent<Text>().text = "";
 
-        //LootLockerSDKManager.StartSession();
+        LootLockerSDKManager.StartSession("Player", (response) =>
+        {
+            if (response.success)
+            {
+                Debug.Log("Success");
+            }
+            else
+            {
+                Debug.Log("Failed");
+            }
+        });
 
     }
 }
