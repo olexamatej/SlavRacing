@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.lootlocker.lootlockersdk": {
-      "version": "file:D:/SlavRacing/unity-sdk-master",
+      "version": "file:F:/programming/SlavRacing/unity-sdk-master",
       "depth": 0,
       "source": "local",
       "dependencies": {

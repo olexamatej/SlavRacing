@@ -19,7 +19,17 @@ public class LeadboardLoad : MonoBehaviour
     {
         LeaderBoardText.GetComponent<Text>().text = "";
 
-        LootLockerSDKManager.StartSession();
+        LootLockerSDKManager.StartSession("Player", (response) =>
+        {
+            if (response.success)
+            {
+                Debug.Log("Success");
+            }
+            else
+            {
+                Debug.Log("Failed");
+            }
+        });
 
     }
 }
