@@ -3,18 +3,20 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+
+//ZATIAL NERFUNKCNE, POUZIVAT CameraFollow zatial
 public class CameraControl : MonoBehaviour
 {
-   private GameObject Player;
+   [SerializeField] GameObject Player;
    private Controller RR;
-   private GameObject cameraConstraint;
-   private GameObject cameraLook;
+   [SerializeField] GameObject cameraConstraint;
+   [SerializeField] GameObject cameraLook;
+
    public float speed;
-   private void Awake()
+   void Awake()
    {
-      Player = GameObject.FindGameObjectWithTag("Car");
-      cameraConstraint = Player.transform.Find("camera constraint").gameObject;
-      cameraLook = Player.transform.Find("cameraLook").gameObject;
+      
+     
       RR = Player.GetComponent <Controller>();
    }
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -5,14 +6,23 @@ using UnityEngine;
 
 public class Timer : MonoBehaviour
 {
-    public TextMeshProUGUI timer;
-
+    public TextMeshProUGUI countdownText;
+    public TextMeshProUGUI timerText;
+    
     public float timeRemaining = 3.0f;
     public Rigidbody player;
+    private bool isTimeCounting = false;
+    private double timeCount = 0;
+    
+    [SerializeField] private GameObject EndScreen;
 
-    void Start()
+
+    private TimeSpan ts = new TimeSpan();
+   
+    
+    void Awake()
     {
-      
+        timerText.text = "";
     }
     void FixedUpdate()
     {
@@ -23,15 +33,32 @@ public class Timer : MonoBehaviour
     {
         if (timeRemaining >= 0)
         {
+            isTimeCounting = false;
             timeRemaining -= Time.deltaTime;
-            timer.text = timeRemaining.ToString("0");
+            countdownText.text = timeRemaining.ToString("0");
             player.constraints = RigidbodyConstraints.FreezePosition;
-
         }
         else
         {
             player.constraints = RigidbodyConstraints.None;
-            timer.text = "";
+            countdownText.text = "";
+            isTimeCounting = true;
+            TimeCount();
         }
     }
+
+    private void TimeCount()
+    {
+        if (EndScreen.activeSelf)
+        { 
+            
+        }
+        else{
+            timeCount += Time.deltaTime;
+            ts = TimeSpan.FromSeconds(timeCount);
+            timerText.text = string.Format("{0:00}:{1:00}:{2:000}", (int) ts.TotalMinutes, (int) ts.Seconds, (int) ts.Milliseconds);
+        }
+    }
+
 }
+

@@ -18,7 +18,7 @@ public class Speedometer : MonoBehaviour
 
     public RectTransform stick;
     
-    void Update()
+    void FixedUpdate()
     {   
         
         speed = (float)Math.Round(target.velocity.magnitude * 3.6f,1);
