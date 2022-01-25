@@ -14,6 +14,7 @@ public class Controller : MonoBehaviour
     }
 
     [SerializeField] driveType drive;
+    public GameObject wheelMeshes, wheelColliders;
     
     public float handBrakeFrictionMultiplier = 2;
     private InputManager IM;
@@ -25,28 +26,35 @@ public class Controller : MonoBehaviour
     private Rigidbody rigidbody;
     public float KMH;
     public GameObject[] wheelMesh = new GameObject[4];
+    public float downForceValue = 50;
+    private GameObject massCenter;
+    public float brakePower;
 
+    public float[] slip = new float[4];
+    
     private WheelFrictionCurve forwardFriction, sidewaysFriction;
     void Start()
     {
-        getObjects();
+        GetObjects();
         StartCoroutine(timedLoop());
     }
 
     private void FixedUpdate()
     {
-        animateWheels();
-        moveVehicle();
-        steerVehicle();
-        adjustTraction();
-
+        AddDownForce();
+        AnimateWheels();
+        MoveVehicle();
+        SteerVehicle();
+        AdjustTraction();
+        GetFriction();
+        
         if (Input.GetKey(KeyCode.R))
         {
             PM.RestartGame();
         }
     }
 
-    private void moveVehicle()
+    private void MoveVehicle()
     {
         
         if (drive == driveType.allWheelDrive)
@@ -72,10 +80,20 @@ public class Controller : MonoBehaviour
             } 
         }
 
+        if (IM.handBrake)
+        {
+            wheels[3].brakeTorque = wheels[2].brakeTorque = brakePower;
+        }
+        else
+        {
+            wheels[3].brakeTorque = wheels[2].brakeTorque = 0; 
+        }
         KMH = rigidbody.velocity.magnitude * 3.6f;
     }
-    //Acerman steering formula ctrl c ctrl v combo
-    private void steerVehicle()
+    
+    //Ackerman steering formula ctrl c ctrl v combo
+    //Jedno koleso sa otaca viac ako druhe, pre lepsie zatacanie
+    private void SteerVehicle()
     {
         if (IM.horizontal > 0)
         {
@@ -94,7 +112,7 @@ public class Controller : MonoBehaviour
         }
     }
     
-    void animateWheels()
+    private void AnimateWheels()
     {
         Vector3 wheelPosition = Vector3.zero;
         Quaternion wheelRotation = Quaternion.identity;
@@ -107,17 +125,22 @@ public class Controller : MonoBehaviour
         }
     }
 
-    private void getObjects()
+    
+    private void GetObjects()
     {
         IM = GetComponent<InputManager>();
         rigidbody = GetComponent<Rigidbody>();
+        
+        //Nastavenie stredobodu masy
+        massCenter = GameObject.Find("Mass");
+        rigidbody.centerOfMass = massCenter.transform.localPosition;
     }
     
     //DRIFTING
     
      private float driftFactor;
 
-    private void adjustTraction(){
+    private void AdjustTraction(){
            
         float driftSmothFactor = .7f * Time.deltaTime;
 
@@ -170,11 +193,31 @@ public class Controller : MonoBehaviour
         
 	}
     
-    //
-        private IEnumerator timedLoop(){
+    
+    private IEnumerator timedLoop(){
             while(true){
                 yield return new WaitForSeconds(.7f);
                 radius = 6 + KMH / 20;
             }
         }
+
+    //Downforce, nech auto lepsie drzi
+    private void AddDownForce()
+    {
+        rigidbody.AddForce(-transform.up * (downForceValue * rigidbody.velocity.magnitude));
+    }
+
+    private void GetFriction()
+    {
+        for (int i = 0; i < wheels.Length; i++)
+        {
+            WheelHit wheelHit;
+            wheels[i].GetGroundHit(out wheelHit);
+
+            slip[i] = wheelHit.forwardSlip;
+
+        }
+    }
 }
+
+

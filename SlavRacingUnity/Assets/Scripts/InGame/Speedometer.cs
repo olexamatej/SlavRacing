@@ -8,26 +8,34 @@ public class Speedometer : MonoBehaviour
     public GameObject SpeedometerStick;
     
     //Minimalny uhol (0kmh) a max uhol (110kmh)
-    public float minSpeedAngle = 10;
-    public float maxSpeedAngle = -210;
+    private float minSpeedAngle = 10;
+    private float maxSpeedAngle = -210;
+    private float realSpeedAngle;
+    public Controller RR;
     
-    public float maxSpeed = 0.0f;
+    private float maxSpeed = 110f;
     private float speed = 0.0f;
     
     public Rigidbody target;     // objekt ktoreho rychlost budem zistovat
 
     public RectTransform stick;
-    
-    void FixedUpdate()
-    {   
+
+    private void FixedUpdate()
+    {
+        speed = RR.KMH;
+        updateStick();
         
-        speed = (float)Math.Round(target.velocity.magnitude * 3.6f,1);
+        //speed = (float)Math.Round(target.velocity.magnitude * 3.6f,1);
         //Debug.Log(speed);
-        
-        if(speed != null){
-            stick.localEulerAngles =
-                new Vector3(0, 0, Mathf.Lerp(minSpeedAngle, maxSpeedAngle, speed / maxSpeed));
-        }
-        
+    }
+
+    void updateStick()
+    {
+        realSpeedAngle = minSpeedAngle - maxSpeedAngle;
+        float temp = speed / maxSpeed;
+        stick.transform.eulerAngles = new Vector3(0, 0,(minSpeedAngle - temp * realSpeedAngle));
+
+        //stick.transform.eulerAngles =
+        //new Vector3(0, 0, Mathf.Lerp(minSpeedAngle, maxSpeedAngle, speed / maxSpeed));
     }
 }
