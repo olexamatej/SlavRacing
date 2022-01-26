@@ -9,10 +9,12 @@ public class Timer : MonoBehaviour
     public TextMeshProUGUI countdownText;
     public TextMeshProUGUI timerText;
     
+    
     public float timeRemaining = 3.0f;
     public Rigidbody player;
     private bool isTimeCounting = false;
     private double timeCount = 0;
+    private bool hra = true;
     
     [SerializeField] private GameObject EndScreen;
 
@@ -50,8 +52,14 @@ public class Timer : MonoBehaviour
     private void TimeCount()
     {
         if (EndScreen.activeSelf)
-        { 
-            
+        {
+            if(hra==true)
+            {
+                hra = false;
+                LeadboardLoad ld = new LeadboardLoad();
+                ld.ID = 1374;
+                ld.SubmitScore((int)(timeCount*1000));  
+            }
         }
         else{
             timeCount += Time.deltaTime;

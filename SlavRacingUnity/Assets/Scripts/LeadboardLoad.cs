@@ -7,7 +7,6 @@ using LootLocker.Requests;
 
 public class LeadboardLoad : MonoBehaviour
 {
-    public string ConnectionString;
     public GameObject LeaderBoardText;
     public int ID;
     private int pocetHracovNaVypis = 10;
@@ -62,7 +61,8 @@ public class LeadboardLoad : MonoBehaviour
 
             for (int i = 0; i < scores.Length; i++)
             {
-                    LText.GetComponent<Text>().text += scores[i].rank + ".   " + scores[i].member_id + "   " + (scores[i].score-(scores[i].score % 60))/60 + ":" + scores[i].score % 60 + Environment.NewLine ;
+                    TimeSpan ts = TimeSpan.FromSeconds((double)scores[i].score/1000);
+                    LText.GetComponent<Text>().text += scores[i].rank + ".   " + scores[i].member_id + "   " + ts.Minutes + ":" + ts.Seconds + ":" + ts.Milliseconds + Environment.NewLine ;
             }
             }
             else
