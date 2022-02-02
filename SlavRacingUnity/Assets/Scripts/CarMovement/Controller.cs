@@ -193,7 +193,7 @@ public class Controller : MonoBehaviour
         
 	}
     
-    
+    //lepsi radius zatacania, nech sa auto neprevrati na vysokych rychlostiach pri prudkej otacke
     private IEnumerator timedLoop(){
             while(true){
                 yield return new WaitForSeconds(.7f);

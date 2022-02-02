@@ -6,14 +6,14 @@ using UnityEngine;
 public class SetDefaultValues : MonoBehaviour
 {
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         if (!PlayerPrefs.HasKey("FirstTimeCheck"))
         {
             PlayerPrefs.SetInt("FirstTimeCheck", 1);
 
             PlayerPrefs.SetString("username", "Player");
-            PlayerPrefs.SetString("auto", "škoda 100");
+            PlayerPrefs.SetString("auto", "ï¿½koda 100");
 
             foreach (string auto in Directory.GetDirectories(Application.dataPath + "/Resources/customization/"))
             {
