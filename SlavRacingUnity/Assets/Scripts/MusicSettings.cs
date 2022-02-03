@@ -18,18 +18,20 @@ public class MusicSettings : MonoBehaviour
     //Zachytava zmeny na slideri a spusti SetVolume
     private void Awake()
     {
-        volumeSlider.onValueChanged.AddListener(SetVolume);
+        volumeSlider.value = PlayerPrefs.GetFloat(volumeParameter, volumeSlider.value);
     }
     //Ukladanie volume pri vypnuti
     private void OnDisable()
     {
         PlayerPrefs.SetFloat(volumeParameter,volumeSlider.value);
+        PlayerPrefs.Save();
     }
     
     //na starte to nacita ulozene hodnoty
     void Start()
     {
-        volumeSlider.value = PlayerPrefs.GetFloat(volumeParameter, volumeSlider.value);
+        volumeSlider.onValueChanged.AddListener(SetVolume);
+        
     }
     
     //Nastavovanie hodnot
