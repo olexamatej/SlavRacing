@@ -7,23 +7,33 @@ public class SetUsername : MonoBehaviour
 {
     public GameObject username;
     public TMP_InputField usernameText;
-    
-    void Awake()
+    public SettingsMenu SM;
+
+    void Start()
     {
-        if (PlayerPrefs.GetString("username") == "Player")
-        {
-            username.SetActive(true);
-        }
-        else
+        if (PlayerPrefs.GetString("username") == "Player" || SM.isActiveAndEnabled )
         {
             username.SetActive(false);
         }
+        else
+        {
+            username.SetActive(true);
+        }
+
+        usernameText.text = PlayerPrefs.GetString("username");
+        
+        Debug.Log(PlayerPrefs.GetString("username"));
     }
 
     // Update is called once per frame
 
     public void SaveName()
     {
-        PlayerPrefs.SetString("username", usernameText.text);
+        if(usernameText.text != ""){
+            PlayerPrefs.SetString("username", usernameText.text);
+            if (SM.isActiveAndEnabled == false)
+            {
+                username.SetActive(false);
+            }}
     }
 }
