@@ -13,7 +13,7 @@ public class SetDefaultValues : MonoBehaviour
             PlayerPrefs.SetInt("FirstTimeCheck", 1);
 
             PlayerPrefs.SetString("username", "Player");
-            PlayerPrefs.SetString("auto", "�koda 100");
+            PlayerPrefs.SetString("auto", "Skoda 100");
 
             foreach (string auto in Directory.GetDirectories(Application.dataPath + "/Resources/customization/"))
             {

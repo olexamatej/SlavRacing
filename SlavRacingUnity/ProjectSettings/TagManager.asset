@@ -7,6 +7,9 @@ TagManager:
   - autoObj
   - vyfukObj
   - spoilerObj
+  - LP_koleso
+  - PP_koleso
+  - Z_koleso
   layers:
   - Default
   - TransparentFX
