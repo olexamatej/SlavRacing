@@ -11,7 +11,7 @@ public class Timer : MonoBehaviour
     
     
     public float timeRemaining = 3.0f;
-    public Rigidbody player;
+    private Rigidbody player;
     private bool isTimeCounting = false;
     private double timeCount = 0;
     private bool hra = true;
@@ -25,6 +25,7 @@ public class Timer : MonoBehaviour
     void Awake()
     {
         timerText.text = "";
+        player = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.GetComponent<Rigidbody>();
     }
     void FixedUpdate()
     {

@@ -24,11 +24,11 @@ public class LeadboardLoad : MonoBehaviour
         {
             if (response.success)
             {
-                Debug.Log("Success");
+                //Debug.Log("Success");
             }
             else
             {
-                Debug.Log("Failed");
+                //Debug.Log("Failed");
             }
         });
 
@@ -42,11 +42,11 @@ public class LeadboardLoad : MonoBehaviour
           {
               if (response.success)
               {
-                  Debug.Log("Success2");
+                  //Debug.Log("Success2");
               }
               else
               {
-                  Debug.Log("Failed2");
+                  //Debug.Log("Failed2");
               }
           });
     }
@@ -67,7 +67,7 @@ public class LeadboardLoad : MonoBehaviour
             }
             else
             {
-                Debug.Log("Failed write");
+                //Debug.Log("Failed write");
             }
         });
     }
