@@ -324,6 +324,7 @@ public class CustomizationMenu : MonoBehaviour
 
         GameObject autovMape = Instantiate(Resources.Load(path.Substring(10) + "pref", typeof(GameObject)) as GameObject, mainauto.transform);
         autovMape.transform.localPosition = new Vector3(0, 0, 0);
+        autovMape.transform.localScale = new Vector3(25, 25, 25);
         autovMape.GetComponent<Rigidbody>().useGravity = false;//naj neleti do voidu
 
         autoObj = GameObject.FindGameObjectWithTag("autoObj");
