@@ -11,12 +11,12 @@ public class Speedometer : MonoBehaviour
     private float minSpeedAngle = 10;
     private float maxSpeedAngle = -210;
     private float realSpeedAngle;
-    private Controller RR;
+    public Controller RR;
     
     private float maxSpeed = 110f;
     private float speed = 0.0f;
 
-    private Rigidbody target;     // objekt ktoreho rychlost budem zistovat
+    public Rigidbody target;     // objekt ktoreho rychlost budem zistovat
 
     public RectTransform stick;
 
@@ -28,8 +28,8 @@ public class Speedometer : MonoBehaviour
 
     private void FixedUpdate()
     {
-        target = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.GetComponent<Rigidbody>();//toto je neskutoène retardovane ale nwm jak to zatial zrobit inak aby nehadzalo errory
-        RR = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.GetComponent<Controller>();
+        //target = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.GetComponent<Rigidbody>();//toto je neskutoène retardovane ale nwm jak to zatial zrobit inak aby nehadzalo errory
+        //RR = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.GetComponent<Controller>();
 
         speed = RR.KMH;
         updateStick();

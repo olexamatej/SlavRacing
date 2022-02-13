@@ -14,9 +14,7 @@ public class CameraControl : MonoBehaviour
 
    public float speed;
    void Awake()
-   {
-      
-     
+   { 
       RR = Player.GetComponent <Controller>();
    }
 
@@ -28,8 +26,7 @@ public class CameraControl : MonoBehaviour
 
    private void follow()
    {
-      gameObject.transform.position =
-         Vector3.Lerp(transform.position, cameraConstraint.transform.position, Time.deltaTime * speed);
+      gameObject.transform.position = Vector3.Lerp(transform.position, cameraConstraint.transform.position, Time.deltaTime * speed);
       gameObject.transform.LookAt(cameraLook.gameObject.transform.position);
    }
 }

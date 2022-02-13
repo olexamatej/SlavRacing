@@ -10,14 +10,17 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private float translateSpeed;
     [SerializeField] private float rotationSpeed;
 
+
     private void Start()
     {
         target = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.transform;
+
     }
     private void FixedUpdate()
     {
         HandleTranslation();
         HandleRotation();
+        
     }
 
     private void HandleTranslation()
