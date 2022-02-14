@@ -22,7 +22,7 @@ public class Timer : MonoBehaviour
     private TimeSpan ts = new TimeSpan();
    
     
-    void start()
+    void Start()
     {
         timerText.text = "";
         
@@ -34,7 +34,7 @@ public class Timer : MonoBehaviour
 
     void Countdown()
     {
-        player = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.GetComponent<Rigidbody>();//chujove riešenie
+        player = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.GetComponent<Rigidbody>();//chujove rieÅ¡enie
         if (timeRemaining >= 0)
         {
             isTimeCounting = false;

@@ -11,14 +11,6 @@ public class SetUsername : MonoBehaviour
 
     void Start()
     {
-        if (PlayerPrefs.GetString("username") == "Player" || SM.isActiveAndEnabled )
-        {
-            username.SetActive(false);
-        }
-        else
-        {
-            username.SetActive(true);
-        }
 
         usernameText.text = PlayerPrefs.GetString("username");
         

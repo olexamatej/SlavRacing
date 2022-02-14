@@ -44,6 +44,7 @@ public class PauseMenu : MonoBehaviour
         UI.SetActive(false);
         Time.timeScale = 0f;
         isPaused = true;
+        Cursor.visible = true;
     }
 
     public void ResumeGame()
@@ -52,7 +53,7 @@ public class PauseMenu : MonoBehaviour
         UI.SetActive(true);
         Time.timeScale = 1f;
         isPaused = false;
-        
+        Cursor.visible = false;
     }
 
     public void LoadMenu()

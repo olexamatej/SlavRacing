@@ -380,7 +380,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: b3122f22b8c5d8f45908b8fc65324740, type: 3}
+  - {fileID: 2100000, guid: 5b5af4a5a734c434e9cb0db8cd64f9bc, type: 2}
   - {fileID: -5513073024900088360, guid: b3122f22b8c5d8f45908b8fc65324740, type: 3}
   - {fileID: 153513813024606833, guid: b3122f22b8c5d8f45908b8fc65324740, type: 3}
   - {fileID: 716022908682020250, guid: b3122f22b8c5d8f45908b8fc65324740, type: 3}
@@ -723,7 +723,7 @@ MonoBehaviour:
   - {fileID: 707806277401519400}
   - {fileID: 6076247580919378598}
   - {fileID: 5517709236312579863}
-  motorTorque: 2000
+  motorTorque: 1750
   maxSteeringAngle: 8
   radius: 6
   KMH: 0
