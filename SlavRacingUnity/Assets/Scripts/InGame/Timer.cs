@@ -22,10 +22,10 @@ public class Timer : MonoBehaviour
     private TimeSpan ts = new TimeSpan();
    
     
-    void Awake()
+    void start()
     {
         timerText.text = "";
-        player = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.GetComponent<Rigidbody>();
+        
     }
     void FixedUpdate()
     {
@@ -34,6 +34,7 @@ public class Timer : MonoBehaviour
 
     void Countdown()
     {
+        player = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.GetComponent<Rigidbody>();//chujove riešenie
         if (timeRemaining >= 0)
         {
             isTimeCounting = false;
@@ -58,8 +59,7 @@ public class Timer : MonoBehaviour
             {
                 hra = false;
                 LeadboardLoad ld = new LeadboardLoad();
-                ld.ID = 1374;
-                ld.SubmitScore((int)(timeCount*1000));  
+                ld.SubmitScore((int)(timeCount*1000),1374);
             }
         }
         else{
