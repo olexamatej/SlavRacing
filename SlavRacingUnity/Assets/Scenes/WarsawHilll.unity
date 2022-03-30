@@ -97,7 +97,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: b554a59d9c779654f8191b13a52768b2, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: 4f99bb4c91ba2344090cd358b8ce597d, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -20317,12 +20317,12 @@ Terrain:
   m_Enabled: 1
   serializedVersion: 6
   m_TerrainData: {fileID: 15600000, guid: 9f94d6e443efd364bab62902a56afd44, type: 2}
-  m_TreeDistance: 5000
-  m_TreeBillboardDistance: 2000
-  m_TreeCrossFadeLength: 200
-  m_TreeMaximumFullLODCount: 10000
-  m_DetailObjectDistance: 250
-  m_DetailObjectDensity: 1
+  m_TreeDistance: 244
+  m_TreeBillboardDistance: 50
+  m_TreeCrossFadeLength: 48
+  m_TreeMaximumFullLODCount: 50
+  m_DetailObjectDistance: 79
+  m_DetailObjectDensity: 0.323
   m_HeightmapPixelError: 80
   m_SplatMapDistance: 1084
   m_HeightmapMaximumLOD: 0
