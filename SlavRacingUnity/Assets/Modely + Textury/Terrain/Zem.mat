@@ -7,14 +7,14 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: zem
-  m_Shader: {fileID: 4800000, guid: 098d4ffc7d7b82d4db28426a03a46477, type: 3}
-  m_ShaderKeywords: LIGHTMAP_ADD TEXTUREMODULE_ON UNITY_FOG _AOUV_UV0 _GRADIENTSPACE_WORLD_SPACE
-    _GRADSETTINGS_B_USE_GLOBAL _GRADSETTINGS_D_USE_GLOBAL _GRADSETTINGS_F_USE_GLOBAL
-    _GRADSETTINGS_L_USE_GLOBAL _GRADSETTINGS_R_USE_GLOBAL _GRADSETTINGS_T_USE_GLOBAL
-    _LMAPBLENDINGMODE_ADD _MODE_OPAQUE _SHADING_B_VERTEX_COLOR _SHADING_D_VERTEX_COLOR
+  m_Name: Zem
+  m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
+  m_ShaderKeywords: TEXTUREMODULE_ON _AOUV_UV0 _GRADIENTSPACE_WORLD_SPACE _GRADSETTINGS_B_USE_GLOBAL
+    _GRADSETTINGS_D_USE_GLOBAL _GRADSETTINGS_F_USE_GLOBAL _GRADSETTINGS_L_USE_GLOBAL
+    _GRADSETTINGS_R_USE_GLOBAL _GRADSETTINGS_T_USE_GLOBAL _LMAPBLENDINGMODE_ADD _MAPPING_LATITUDE_LONGITUDE_LAYOUT
+    _MODE_OPAQUE _OTHERSETTINGS_ON _SHADING_B_VERTEX_COLOR _SHADING_D_VERTEX_COLOR
     _SHADING_F_VERTEXCOLOR _SHADING_L_VERTEX_COLOR _SHADING_R_VERTEX_COLOR _SHADING_T_VERTEX_COLOR
-    _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+    _SHOWCOLORCORRECTION_ON _SHOWCUSTOMSHADING_ON _SHOWTEXTURE_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -49,7 +49,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 6e2a6caa3e2fd724f9a6840455fff9fa, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTexture:
@@ -68,10 +68,6 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _TerrainHolesTexture:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     m_Floats:
     - _AOEnable: 0
     - _AOPower: 1
@@ -83,13 +79,17 @@ Material:
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
+    - _DirX: 0
+    - _DirY: 0
     - _DontMix: 0
     - _DstBlend: 0
+    - _Exponent: 1
+    - _Exposure: 1
     - _Fade: 1
     - _FogHeight: 10
     - _FogYStartPos: 0
     - _GlossMapScale: 1
-    - _Glossiness: 0.5
+    - _Glossiness: 0
     - _GlossyReflections: 1
     - _GradSettings_B: 0
     - _GradSettings_D: 0
@@ -106,18 +106,24 @@ Material:
     - _GradientHeight_T: 1
     - _GradientSpace: 0
     - _HFogEnable: 0
+    - _ImageType: 0
+    - _Intensity: 1
     - _LMPower: 1
+    - _Layout: 0
     - _LmapBlendingMode: 0
-    - _LmapEnable: 1
-    - _MainTexturePower: 0.07
+    - _LmapEnable: 0
+    - _MainTexturePower: 0.06
+    - _Mapping: 1
     - _Metallic: 0
+    - _MirrorOnBack: 0
     - _Mode: 0
     - _OcclusionStrength: 1
-    - _OtherSettings: 0
+    - _OtherSettings: 1
     - _Parallax: 0.02
     - _RealtimeShadow: 0
     - _RimEnable: 0
     - _RimPower: 1
+    - _Rotation: 0
     - _Rotation_B: 0
     - _Rotation_D: 0
     - _Rotation_F: 0
@@ -138,9 +144,9 @@ Material:
     - _ShowAmbientSettings: 0
     - _ShowBack: 0
     - _ShowBottom: 0
-    - _ShowColorCorrection: 0
+    - _ShowColorCorrection: 1
     - _ShowCustomShading: 1
-    - _ShowFog: 1
+    - _ShowFog: 0
     - _ShowFront: 0
     - _ShowGlobalGradientSettings: 0
     - _ShowLMap: 0
@@ -148,23 +154,25 @@ Material:
     - _ShowRight: 0
     - _ShowTexture: 1
     - _ShowTop: 0
-    - _SmoothnessTextureChannel: 1
+    - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _UVSec: 0
-    - _UnityFogEnable: 1
+    - _UnityFogEnable: 0
     - _ZWrite: 1
     - _ZWriteOverride: 0
     m_Colors:
     - _AOColor: {r: 0, g: 0, b: 0, a: 1}
     - _AmbientColor: {r: 0, g: 0, b: 0, a: 0}
-    - _Color: {r: 0.114142045, g: 0.8962264, b: 0.30456263, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color1: {r: 0.07450981, g: 0.50980395, b: 0.19215688, a: 1}
     - _Color1_B: {r: 1, g: 1, b: 1, a: 1}
     - _Color1_D: {r: 1, g: 1, b: 1, a: 1}
     - _Color1_F: {r: 1, g: 1, b: 1, a: 1}
     - _Color1_L: {r: 1, g: 1, b: 1, a: 1}
     - _Color1_R: {r: 1, g: 1, b: 1, a: 1}
     - _Color1_T: {r: 1, g: 1, b: 1, a: 1}
+    - _Color2: {r: 0.03137255, g: 0.7686275, b: 0.24705884, a: 1}
     - _Color2_B: {r: 1, g: 1, b: 1, a: 1}
     - _Color2_D: {r: 1, g: 1, b: 1, a: 1}
     - _Color2_F: {r: 1, g: 1, b: 1, a: 1}
@@ -189,5 +197,7 @@ Material:
     - _LMColor: {r: 0, g: 0, b: 0, a: 1}
     - _RimColor: {r: 0, g: 0, b: 0, a: 1}
     - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Tint: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
     - _TintColor: {r: 0, g: 0, b: 0, a: 1}
+    - _UpVector: {r: 0, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []

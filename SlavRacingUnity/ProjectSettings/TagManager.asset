@@ -10,9 +10,6 @@ TagManager:
   - LP_koleso
   - PP_koleso
   - Z_koleso
-  - videoCam1
-  - videoCam2
-  - videoCam3
   layers:
   - Default
   - TransparentFX
