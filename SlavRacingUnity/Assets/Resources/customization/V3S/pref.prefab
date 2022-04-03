@@ -408,15 +408,15 @@ MonoBehaviour:
   drive: 2
   wheelMeshes: {fileID: 0}
   wheelColliders: {fileID: 0}
-  handBrakeFrictionMultiplier: 2
+  handBrakeFrictionMultiplier: 5
   PM: {fileID: 0}
   wheels:
   - {fileID: 2393114238429091340}
   - {fileID: 2658780143268632746}
   - {fileID: 3168622756681730217}
   - {fileID: 7005263143984392846}
-  motorTorque: 6000
-  maxSteeringAngle: 0
+  motorTorque: 9000
+  maxSteeringAngle: 40
   radius: 6
   KMH: 0
   wheelMesh:
@@ -425,7 +425,7 @@ MonoBehaviour:
   - {fileID: 3168622756681730216}
   - {fileID: 7005263143984392841}
   downForceValue: 50
-  brakePower: 90000
+  brakePower: 9000
   slip:
   - 0
   - 0

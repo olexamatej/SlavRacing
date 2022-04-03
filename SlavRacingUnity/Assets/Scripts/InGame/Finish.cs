@@ -12,13 +12,13 @@ public class Finish : MonoBehaviour
     private void Awake()
     {
         endScreen.SetActive(false);
-      
+        
     }
 
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log("Endeslus");
         endScreen.SetActive(true);
-      
+        Cursor.visible = true;
     }
 }

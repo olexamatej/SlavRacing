@@ -15,6 +15,7 @@ public class MainMenu : MonoBehaviour
         CustomizationMenu.SetActive(false);
         LevelManager.SetActive(false);
         LeadBoard.SetActive(false);
+        Cursor.visible = true;
     }
     public void PlayGame()
     {

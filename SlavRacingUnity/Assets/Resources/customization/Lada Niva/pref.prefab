@@ -475,8 +475,8 @@ MonoBehaviour:
   - {fileID: 5790084884793576654}
   - {fileID: 3126888728244375186}
   - {fileID: 2359453925846928163}
-  motorTorque: 2200
-  maxSteeringAngle: -45.7
+  motorTorque: 2000
+  maxSteeringAngle: 50
   radius: 8
   KMH: 0
   wheelMesh:
@@ -484,7 +484,7 @@ MonoBehaviour:
   - {fileID: 2840781709151246081}
   - {fileID: 124764931790028136}
   - {fileID: 2281037738092581966}
-  downForceValue: 50
+  downForceValue: 500
   brakePower: 7000
   slip:
   - 0
