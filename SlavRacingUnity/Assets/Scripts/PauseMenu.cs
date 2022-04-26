@@ -13,6 +13,8 @@ public class PauseMenu : MonoBehaviour
     void Start()
     {
         pauseMenu.SetActive(false);
+        Debug.Log("nazov sceny: ");
+        Debug.Log(SceneManager.GetActiveScene());
     }
 
     void Awake()
@@ -49,16 +51,20 @@ public class PauseMenu : MonoBehaviour
 
     public void ResumeGame()
     {
-        pauseMenu.SetActive(false);
+        
         UI.SetActive(true);
         Time.timeScale = 1f;
         isPaused = false;
         Cursor.visible = false;
+        pauseMenu.SetActive(false);
+        
+        
     }
 
     public void LoadMenu()
     {
         SceneManager.LoadScene("MainMenu");
+        
     }
 
     public void QuitGame()

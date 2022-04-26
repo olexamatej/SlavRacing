@@ -1,4 +1,2 @@
 farba1
 rýchlosť:10
-daco:86
-prečo:78

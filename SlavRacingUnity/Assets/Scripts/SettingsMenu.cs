@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Audio;
-
+using UnityEngine.SceneManagement;
 
 public class SettingsMenu : MonoBehaviour
 {
@@ -15,6 +15,7 @@ public class SettingsMenu : MonoBehaviour
     
     void Start()
     {
+
         Settings.SetActive(false);
         Debug.Log("bruh");
         Debug.Log(PlayerPrefs.GetInt("fullscreen") == 1);
@@ -26,7 +27,7 @@ public class SettingsMenu : MonoBehaviour
     void Update()
     {
         // Vypne settings ked stlacime esc
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) && SceneManager.GetActiveScene().name != "MainMenu")
         {
             Settings.SetActive(false);
         }

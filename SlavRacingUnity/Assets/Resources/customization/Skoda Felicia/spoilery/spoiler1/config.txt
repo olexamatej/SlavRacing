@@ -1,1 +1,2 @@
 spoiler1
+rychlost:10

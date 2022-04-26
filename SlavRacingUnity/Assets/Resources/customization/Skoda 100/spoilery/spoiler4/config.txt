@@ -1,1 +1,2 @@
 spoiler4
+rychlost:5
