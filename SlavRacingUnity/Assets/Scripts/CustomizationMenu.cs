@@ -132,7 +132,7 @@ public class CustomizationMenu : MonoBehaviour
     void Start()
     {
         //PlayerPrefs.SetString("auto", "Lada Niva");//docasne riesenie nech necrashne
-        if(loadniAuta())
+        if (loadniAuta())
         {
             auto = PlayerPrefs.GetString("auto");
             path = "Resources/customization/" + auto + "/";
@@ -165,10 +165,11 @@ public class CustomizationMenu : MonoBehaviour
     bool loadniAuta()
     {
         auta = new List<string>();
+        
         foreach (string auto in Directory.GetDirectories(Application.dataPath + "/Resources/customization/"))
         {
 
-            //Debug.Log(Path.GetFileName(auto));
+            Debug.Log(Path.GetFileName(auto));
             auta.Add(Path.GetFileName(auto));
         }
         return true;
@@ -314,7 +315,7 @@ public class CustomizationMenu : MonoBehaviour
             
         }
     }
-
+    
     void vykresliAuto()
     {
         foreach (Transform child in mainauto.transform)
@@ -342,7 +343,7 @@ public class CustomizationMenu : MonoBehaviour
 
     public void dalsieAuto()
     {
-        //Debug.Log(auta.IndexOf(auto) + 1);
+        
 
         if(auta.IndexOf(auto)+1<auta.Count())
         {
@@ -350,6 +351,8 @@ public class CustomizationMenu : MonoBehaviour
             PlayerPrefs.SetString("auto", auto);
             PlayerPrefs.Save();
             path = "Resources/customization/" + auto + "/";
+            Debug.Log("dalsie auto");
+            Debug.Log(path);
             nazovAutaUI.GetComponent<Text>().text = auto;
             //Debug.Log(auto);
             vykresliAuto();

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.174966, g: 0.21887794, b: 0.3011696, a: 1}
+  m_IndirectSpecularColor: {r: 0.17496578, g: 0.2188777, b: 0.30116898, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -13436,7 +13436,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1458527704
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13997,6 +13997,7 @@ MonoBehaviour:
   LookAtCar: 1
   RotateAroundCar: 0
   RotationSpeed: 2
+  Settings: {fileID: 1624670268}
 --- !u!1001 &1560814564
 PrefabInstance:
   m_ObjectHideFlags: 0

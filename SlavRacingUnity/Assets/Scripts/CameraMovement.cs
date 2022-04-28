@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class CameraMovement : MonoBehaviour
 {
-
     public Transform CarTransform;
     private Vector3 _cameraOffset;
 
@@ -18,6 +17,7 @@ public class CameraMovement : MonoBehaviour
 
     public float RotationSpeed = 2.0f;
 
+    public GameObject Settings;
     
     void Start()
     {
@@ -26,7 +26,7 @@ public class CameraMovement : MonoBehaviour
 
     void Update()
     {
-        if(Input.GetMouseButtonDown(0) && RotateAroundCar==false)
+        if(Input.GetMouseButtonDown(0) && RotateAroundCar==false && Settings.active != true)
         {
             RotateAroundCar = true;
         }

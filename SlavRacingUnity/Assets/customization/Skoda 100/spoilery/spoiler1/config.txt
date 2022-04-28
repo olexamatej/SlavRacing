@@ -1,0 +1,2 @@
+spoiler1
+rychlost:15

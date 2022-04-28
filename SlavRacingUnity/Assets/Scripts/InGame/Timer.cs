@@ -35,6 +35,7 @@ public class Timer : MonoBehaviour
     void Countdown()
     {
         player = GameObject.FindGameObjectWithTag("autoObj").transform.parent.gameObject.GetComponent<Rigidbody>();//chujove riešenie
+        
         if (timeRemaining >= 0)
         {
             isTimeCounting = false;

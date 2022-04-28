@@ -31,9 +31,10 @@ public class MusicSettings : MonoBehaviour
     void Start()
     {
         volumeSlider.onValueChanged.AddListener(SetVolume);
-        
+        MainAudioMixer.SetFloat(volumeParameter, Mathf.Log(volumeSlider.value) * 20);
+
     }
-    
+
     //Nastavovanie hodnot
     private void SetVolume(float floatValue)
     {

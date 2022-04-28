@@ -9,7 +9,11 @@ public class LoadCar : MonoBehaviour
     void Start()
     {
         string path = "customization/" + PlayerPrefs.GetString("auto");
+        Debug.Log("WOAH");
+        Debug.Log(path + "/pref");
         GameObject autovMape = Instantiate(Resources.Load(path + "/pref", typeof(GameObject)) as GameObject, carObj.transform);
+        
+        
         autovMape.transform.localPosition = new Vector3(0, (float)-0.8, 0);
         //autovMape.transform.localRotation = new Quaternion(0,180,0,0); 
         autovMape.transform.localScale = new Vector3(1, 1, 1);

@@ -1,0 +1,2 @@
+farba1
+rýchlosť:10
