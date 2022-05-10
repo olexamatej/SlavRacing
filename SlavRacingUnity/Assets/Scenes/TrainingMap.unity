@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.16788343, g: 0.21073827, b: 0.28994137, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028474, g: 0.2257163, b: 0.3069254, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -4187,8 +4187,8 @@ Terrain:
   m_Enabled: 1
   serializedVersion: 6
   m_TerrainData: {fileID: 15600000, guid: 047674b6dbada9a4dba40d9ebe9d8e9a, type: 2}
-  m_TreeDistance: 1205
-  m_TreeBillboardDistance: 10
+  m_TreeDistance: 1327
+  m_TreeBillboardDistance: 26
   m_TreeCrossFadeLength: 200
   m_TreeMaximumFullLODCount: 1142
   m_DetailObjectDistance: 81
@@ -5703,7 +5703,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_BoundingSphereOverride: {x: 4.5905e-41, y: 0, z: 0, w: -31.955017}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
@@ -12701,7 +12701,7 @@ LightingSettings:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   serializedVersion: 3
-  m_GIWorkflowMode: 1
+  m_GIWorkflowMode: 0
   m_EnableBakedLightmaps: 1
   m_EnableRealtimeLightmaps: 0
   m_RealtimeEnvironmentLighting: 1
